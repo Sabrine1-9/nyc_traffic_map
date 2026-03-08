@@ -1,0 +1,3085 @@
+<!DOCTYPE html>
+<html>
+<head>
+    
+    <meta http-equiv="content-type" content="text/html; charset=UTF-8" />
+    <script src="https://cdn.jsdelivr.net/npm/leaflet@1.9.3/dist/leaflet.js"></script>
+    <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.2.2/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/Leaflet.awesome-markers/2.0.2/leaflet.awesome-markers.js"></script>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/leaflet@1.9.3/dist/leaflet.css"/>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.2.2/dist/css/bootstrap.min.css"/>
+    <link rel="stylesheet" href="https://netdna.bootstrapcdn.com/bootstrap/3.0.0/css/bootstrap-glyphicons.css"/>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fortawesome/fontawesome-free@6.2.0/css/all.min.css"/>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/Leaflet.awesome-markers/2.0.2/leaflet.awesome-markers.css"/>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/python-visualization/folium/folium/templates/leaflet.awesome.rotate.min.css"/>
+    
+            <meta name="viewport" content="width=device-width,
+                initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+            <style>
+                #map_86439a219ffe5901afdf52830b48d190 {
+                    position: relative;
+                    width: 100.0%;
+                    height: 100.0%;
+                    left: 0.0%;
+                    top: 0.0%;
+                }
+                .leaflet-container { font-size: 1rem; }
+            </style>
+
+            <style>html, body {
+                width: 100%;
+                height: 100%;
+                margin: 0;
+                padding: 0;
+            }
+            </style>
+
+            <style>#map {
+                position:absolute;
+                top:0;
+                bottom:0;
+                right:0;
+                left:0;
+                }
+            </style>
+
+            <script>
+                L_NO_TOUCH = false;
+                L_DISABLE_3D = false;
+            </script>
+
+        
+    <script src="https://cdn.jsdelivr.net/gh/python-visualization/folium@main/folium/templates/leaflet_heat.min.js"></script>
+</head>
+<body>
+    
+    
+    <div style="position:fixed;bottom:30px;left:30px;z-index:1000;
+                background:rgba(15,15,25,0.95);border:1px solid #555;
+                border-radius:10px;padding:16px 20px;color:#eee;
+                font-family:monospace;font-size:12px;
+                box-shadow:0 3px 10px rgba(0,0,0,0.7);max-width:280px">
+      <b style="font-size:14px;color:white">🗺 NYC Traffic Map</b><br><br>
+
+      <b>🚦 Speed Lines</b><br>
+      🟢 &gt;35 mph &nbsp;— Free flow<br>
+      🟠 15–35 mph — Moderate<br>
+      🔴 &lt;15 mph &nbsp;— Congested<br>
+      🟡 Truck route violation<br><br>
+
+      <b>⚫ Unified Segment Circles</b><br>
+      <table style="border-collapse:collapse;margin-top:4px">
+        <tr>
+          <td style="padding:2px 6px 2px 0;color:#aaa">SIZE</td>
+          <td>= Traffic <b>Density</b><br>
+              <span style="font-size:10px">bigger → more vehicles / travel time</span></td>
+        </tr>
+        <tr>
+          <td style="padding:2px 6px 2px 0;color:#aaa">FILL</td>
+          <td>= Volume <b>Centrality</b><br>
+              <span style="color:#ff3333">⬤</span> High &nbsp;
+              <span style="color:#ff9900">⬤</span> Med &nbsp;
+              <span style="color:#33cc66">⬤</span> Low</td>
+        </tr>
+        <tr>
+          <td style="padding:2px 6px 2px 0;color:#aaa">BORDER</td>
+          <td>= <b>Spectral</b> Centrality<br>
+              <span style="font-size:10px">thick white = critical bridge node</span></td>
+        </tr>
+      </table><br>
+
+      <i style="color:#aaa">Toggle layers → top right corner<br>
+      Click any circle for full metrics</i>
+    </div>
+    
+    
+            <div class="folium-map" id="map_86439a219ffe5901afdf52830b48d190" ></div>
+        
+</body>
+<script>
+    
+    
+            var map_86439a219ffe5901afdf52830b48d190 = L.map(
+                "map_86439a219ffe5901afdf52830b48d190",
+                {
+                    center: [40.73, -73.935],
+                    crs: L.CRS.EPSG3857,
+                    ...{
+  "zoom": 11,
+  "zoomControl": true,
+  "preferCanvas": false,
+}
+
+                }
+            );
+
+            
+
+        
+    
+            var tile_layer_15173f0380a35f02ef4ef0de1a9484e6 = L.tileLayer(
+                "https://{s}.basemaps.cartocdn.com/dark_all/{z}/{x}/{y}{r}.png",
+                {
+  "minZoom": 0,
+  "maxZoom": 20,
+  "maxNativeZoom": 20,
+  "noWrap": false,
+  "attribution": "\u0026copy; \u003ca href=\"https://www.openstreetmap.org/copyright\"\u003eOpenStreetMap\u003c/a\u003e contributors \u0026copy; \u003ca href=\"https://carto.com/attributions\"\u003eCARTO\u003c/a\u003e",
+  "subdomains": "abcd",
+  "detectRetina": false,
+  "tms": false,
+  "opacity": 1,
+}
+
+            );
+        
+    
+            tile_layer_15173f0380a35f02ef4ef0de1a9484e6.addTo(map_86439a219ffe5901afdf52830b48d190);
+        
+    
+            var feature_group_51d21dc193b3eee9c9e8f688b0238a36 = L.featureGroup(
+                {
+}
+            );
+        
+    
+            var poly_line_fccd6a9a22a2869996305e3d29830a05 = L.polyline(
+                [[40.81477, -73.83629], [40.82513, -73.83624]],
+                {"bubblingMouseEvents": true, "color": "red", "dashArray": null, "dashOffset": null, "fill": false, "fillColor": "red", "fillOpacity": 0.2, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "noClip": false, "opacity": 0.85, "smoothFactor": 1.0, "stroke": true, "weight": 3}
+            ).addTo(feature_group_51d21dc193b3eee9c9e8f688b0238a36);
+        
+    
+            poly_line_fccd6a9a22a2869996305e3d29830a05.bindTooltip(
+                `<div>
+                     <b>BWB N Toll Plaza - HRP N Lafayatte Ave</b><br>Borough: Bronx<br>Speed: 3.0 mph
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var poly_line_25b8de2738a430a77211a0d44ff4886e = L.polyline(
+                [[40.84667, -73.93188], [40.853621, -73.96192]],
+                {"bubblingMouseEvents": true, "color": "red", "dashArray": null, "dashOffset": null, "fill": false, "fillColor": "red", "fillOpacity": 0.2, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "noClip": false, "opacity": 0.85, "smoothFactor": 1.0, "stroke": true, "weight": 3}
+            ).addTo(feature_group_51d21dc193b3eee9c9e8f688b0238a36);
+        
+    
+            poly_line_25b8de2738a430a77211a0d44ff4886e.bindTooltip(
+                `<div>
+                     <b>CBE W L/LE V AMSTERDAM AVE - I 95 S LOC LNS</b><br>Borough: Bronx<br>Speed: 3.4 mph
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var poly_line_e7586812806b383f339e72db4ddbe594 = L.polyline(
+                [[40.84064, -73.83831], [40.82495, -73.836211]],
+                {"bubblingMouseEvents": true, "color": "red", "dashArray": null, "dashOffset": null, "fill": false, "fillColor": "red", "fillOpacity": 0.2, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "noClip": false, "opacity": 0.85, "smoothFactor": 1.0, "stroke": true, "weight": 3}
+            ).addTo(feature_group_51d21dc193b3eee9c9e8f688b0238a36);
+        
+    
+            poly_line_e7586812806b383f339e72db4ddbe594.bindTooltip(
+                `<div>
+                     <b>HRP N LAFAYETTE AVENUE - E TREMONT AVENUE</b><br>Borough: Bronx<br>Speed: 4.4 mph
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var poly_line_5e9198986775640fbbfb4ee997a59750 = L.polyline(
+                [[40.7016405, -73.991121], [40.6995605, -73.984551]],
+                {"bubblingMouseEvents": true, "color": "red", "dashArray": null, "dashOffset": null, "fill": false, "fillColor": "red", "fillOpacity": 0.2, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "noClip": false, "opacity": 0.85, "smoothFactor": 1.0, "stroke": true, "weight": 3}
+            ).addTo(feature_group_51d21dc193b3eee9c9e8f688b0238a36);
+        
+    
+            poly_line_5e9198986775640fbbfb4ee997a59750.bindTooltip(
+                `<div>
+                     <b>BQE N Atlantic Ave - MAN Bridge Manhattan Side</b><br>Borough: Manhattan<br>Speed: 5.3 mph
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var poly_line_2c06a7dedf3de025b9594eca414eb308 = L.polyline(
+                [[40.7279205, -73.83298], [40.718861, -73.82634]],
+                {"bubblingMouseEvents": true, "color": "red", "dashArray": null, "dashOffset": null, "fill": false, "fillColor": "red", "fillOpacity": 0.2, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "noClip": false, "opacity": 0.85, "smoothFactor": 1.0, "stroke": true, "weight": 3}
+            ).addTo(feature_group_51d21dc193b3eee9c9e8f688b0238a36);
+        
+    
+            poly_line_2c06a7dedf3de025b9594eca414eb308.bindTooltip(
+                `<div>
+                     <b>VWE S MP6.39 (Exit 11 Jewel Ave) - MP4.63 (Exit 6 Jamaica Ave)</b><br>Borough: Queens<br>Speed: 9.1 mph
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var poly_line_3f943a197a5463036641749f7b1f476d = L.polyline(
+                [[40.67445, -73.80181], [40.6631406, -73.799051]],
+                {"bubblingMouseEvents": true, "color": "yellow", "dashArray": null, "dashOffset": null, "fill": false, "fillColor": "yellow", "fillOpacity": 0.2, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "noClip": false, "opacity": 0.85, "smoothFactor": 1.0, "stroke": true, "weight": 5}
+            ).addTo(feature_group_51d21dc193b3eee9c9e8f688b0238a36);
+        
+    
+            poly_line_3f943a197a5463036641749f7b1f476d.bindTooltip(
+                `<div>
+                     <b>VWE S MP2.66 (Exit 2 Rockaway Blvd) - Belt Pkwy E 182nd St</b><br>Borough: Queens<br>Speed: 9.5 mph<br>⚠️ TRUCK VIOLATION
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var poly_line_e66b983dcfff2002c6214edb887fbee0 = L.polyline(
+                [[40.7024204, -73.816481], [40.67445, -73.80181]],
+                {"bubblingMouseEvents": true, "color": "red", "dashArray": null, "dashOffset": null, "fill": false, "fillColor": "red", "fillOpacity": 0.2, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "noClip": false, "opacity": 0.85, "smoothFactor": 1.0, "stroke": true, "weight": 3}
+            ).addTo(feature_group_51d21dc193b3eee9c9e8f688b0238a36);
+        
+    
+            poly_line_e66b983dcfff2002c6214edb887fbee0.bindTooltip(
+                `<div>
+                     <b>VWE S MP4.63 (Exit 6 Jamaica Ave) - MP2.66 (Exit 2 Roackaway Blvd)</b><br>Borough: Queens<br>Speed: 9.5 mph
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var poly_line_c6892105dd620432ad583c7b86b9a146 = L.polyline(
+                [[40.6665206, -73.76246], [40.66673, -73.786471]],
+                {"bubblingMouseEvents": true, "color": "yellow", "dashArray": null, "dashOffset": null, "fill": false, "fillColor": "yellow", "fillOpacity": 0.2, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "noClip": false, "opacity": 0.85, "smoothFactor": 1.0, "stroke": true, "weight": 5}
+            ).addTo(feature_group_51d21dc193b3eee9c9e8f688b0238a36);
+        
+    
+            poly_line_c6892105dd620432ad583c7b86b9a146.bindTooltip(
+                `<div>
+                     <b>Belt Pkwy W 182nd St - JFK Expressway</b><br>Borough: Queens<br>Speed: 10.1 mph<br>⚠️ TRUCK VIOLATION
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var poly_line_1cdd3530fdbfe2c94bcc8cd5306feeb1 = L.polyline(
+                [[40.66673, -73.78649], [40.6669706, -73.79989]],
+                {"bubblingMouseEvents": true, "color": "yellow", "dashArray": null, "dashOffset": null, "fill": false, "fillColor": "yellow", "fillOpacity": 0.2, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "noClip": false, "opacity": 0.85, "smoothFactor": 1.0, "stroke": true, "weight": 5}
+            ).addTo(feature_group_51d21dc193b3eee9c9e8f688b0238a36);
+        
+    
+            poly_line_1cdd3530fdbfe2c94bcc8cd5306feeb1.bindTooltip(
+                `<div>
+                     <b>Belt Pkwy W JFK Expressway - VWE N Jamaica Ave</b><br>Borough: Queens<br>Speed: 10.3 mph<br>⚠️ TRUCK VIOLATION
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var poly_line_d030e6bd77edcc8e53de7b797c9d13db = L.polyline(
+                [[40.7262006, -74.01112], [40.7072, -74.01598]],
+                {"bubblingMouseEvents": true, "color": "red", "dashArray": null, "dashOffset": null, "fill": false, "fillColor": "red", "fillOpacity": 0.2, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "noClip": false, "opacity": 0.85, "smoothFactor": 1.0, "stroke": true, "weight": 3}
+            ).addTo(feature_group_51d21dc193b3eee9c9e8f688b0238a36);
+        
+    
+            poly_line_d030e6bd77edcc8e53de7b797c9d13db.bindTooltip(
+                `<div>
+                     <b>West St S Spring St - BBT Manhattan Portal outbound</b><br>Borough: Manhattan<br>Speed: 14.0 mph
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var poly_line_d6f995e0be58615f0d09ed2f9714c537 = L.polyline(
+                [[40.7369006, -73.974651], [40.7465204, -73.96929]],
+                {"bubblingMouseEvents": true, "color": "orange", "dashArray": null, "dashOffset": null, "fill": false, "fillColor": "orange", "fillOpacity": 0.2, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "noClip": false, "opacity": 0.85, "smoothFactor": 1.0, "stroke": true, "weight": 3}
+            ).addTo(feature_group_51d21dc193b3eee9c9e8f688b0238a36);
+        
+    
+            poly_line_d6f995e0be58615f0d09ed2f9714c537.bindTooltip(
+                `<div>
+                     <b>FDR N 25th - 63rd St</b><br>Borough: Manhattan<br>Speed: 17.3 mph
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var poly_line_26ec1cc8c00ad334e2752a50d9d32bb9 = L.polyline(
+                [[40.71141, -73.97866], [40.72504, -73.9]],
+                {"bubblingMouseEvents": true, "color": "orange", "dashArray": null, "dashOffset": null, "fill": false, "fillColor": "orange", "fillOpacity": 0.2, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "noClip": false, "opacity": 0.85, "smoothFactor": 1.0, "stroke": true, "weight": 3}
+            ).addTo(feature_group_51d21dc193b3eee9c9e8f688b0238a36);
+        
+    
+            poly_line_26ec1cc8c00ad334e2752a50d9d32bb9.bindTooltip(
+                `<div>
+                     <b>FDR N Catherine Slip - 25th St</b><br>Borough: Manhattan<br>Speed: 17.4 mph
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var poly_line_09e234bfd9c3aba5cd60677a93e6b573 = L.polyline(
+                [[40.7081105, -73.99944], [40.7091405, -73.99594]],
+                {"bubblingMouseEvents": true, "color": "orange", "dashArray": null, "dashOffset": null, "fill": false, "fillColor": "orange", "fillOpacity": 0.2, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "noClip": false, "opacity": 0.85, "smoothFactor": 1.0, "stroke": true, "weight": 3}
+            ).addTo(feature_group_51d21dc193b3eee9c9e8f688b0238a36);
+        
+    
+            poly_line_09e234bfd9c3aba5cd60677a93e6b573.bindTooltip(
+                `<div>
+                     <b>BKN Bridge Manhattan Side - FDR N Catherine Slip</b><br>Borough: Manhattan<br>Speed: 18.7 mph
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var poly_line_5ef5f590112ee54d1c623dde56f4d123 = L.polyline(
+                [[40.8011005, -73.92846], [40.79771, -73.929341]],
+                {"bubblingMouseEvents": true, "color": "orange", "dashArray": null, "dashOffset": null, "fill": false, "fillColor": "orange", "fillOpacity": 0.2, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "noClip": false, "opacity": 0.85, "smoothFactor": 1.0, "stroke": true, "weight": 3}
+            ).addTo(feature_group_51d21dc193b3eee9c9e8f688b0238a36);
+        
+    
+            poly_line_5ef5f590112ee54d1c623dde56f4d123.bindTooltip(
+                `<div>
+                     <b>TBB W - FDR S MANHATTAN TRUSS - E116TH STREET</b><br>Borough: Manhattan<br>Speed: 19.7 mph
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var poly_line_3611ecbcfd8e845718046c4c9808ac50 = L.polyline(
+                [[40.6916, -73.99915], [40.6993606, -73.9]],
+                {"bubblingMouseEvents": true, "color": "orange", "dashArray": null, "dashOffset": null, "fill": false, "fillColor": "orange", "fillOpacity": 0.2, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "noClip": false, "opacity": 0.85, "smoothFactor": 1.0, "stroke": true, "weight": 3}
+            ).addTo(feature_group_51d21dc193b3eee9c9e8f688b0238a36);
+        
+    
+            poly_line_3611ecbcfd8e845718046c4c9808ac50.bindTooltip(
+                `<div>
+                     <b>BQE N Atlantic Ave - BKN Bridge Manhattan Side</b><br>Borough: Manhattan<br>Speed: 21.3 mph
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var poly_line_c8fa7a64d46fbf8a53bf7c96257d822d = L.polyline(
+                [[40.67643, -74.001241], [40.68972, -73.99]],
+                {"bubblingMouseEvents": true, "color": "orange", "dashArray": null, "dashOffset": null, "fill": false, "fillColor": "orange", "fillOpacity": 0.2, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "noClip": false, "opacity": 0.85, "smoothFactor": 1.0, "stroke": true, "weight": 3}
+            ).addTo(feature_group_51d21dc193b3eee9c9e8f688b0238a36);
+        
+    
+            poly_line_c8fa7a64d46fbf8a53bf7c96257d822d.bindTooltip(
+                `<div>
+                     <b>GOW N 9TH STREET - ATLANTIC AVENUE</b><br>Borough: Brooklyn<br>Speed: 22.2 mph
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var poly_line_94bc43ede5e6392a656efed349c9df12 = L.polyline(
+                [[40.85526, -73.918591], [40.844511, -73.92]],
+                {"bubblingMouseEvents": true, "color": "orange", "dashArray": null, "dashOffset": null, "fill": false, "fillColor": "orange", "fillOpacity": 0.2, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "noClip": false, "opacity": 0.85, "smoothFactor": 1.0, "stroke": true, "weight": 3}
+            ).addTo(feature_group_51d21dc193b3eee9c9e8f688b0238a36);
+        
+    
+            poly_line_94bc43ede5e6392a656efed349c9df12.bindTooltip(
+                `<div>
+                     <b>MDE S HARLEM RIVER PARK - GWB W AMSTERDAM AVENUE UPPER LEVEL</b><br>Borough: Bronx<br>Speed: 22.5 mph
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var poly_line_18a8d73448ea5991a9531ae520740a2e = L.polyline(
+                [[40.8563506, -73.87233], [40.82985, -73.87313]],
+                {"bubblingMouseEvents": true, "color": "orange", "dashArray": null, "dashOffset": null, "fill": false, "fillColor": "orange", "fillOpacity": 0.2, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "noClip": false, "opacity": 0.85, "smoothFactor": 1.0, "stroke": true, "weight": 3}
+            ).addTo(feature_group_51d21dc193b3eee9c9e8f688b0238a36);
+        
+    
+            poly_line_18a8d73448ea5991a9531ae520740a2e.bindTooltip(
+                `<div>
+                     <b>BRP N WATSON AVENUE - FORDHAM ROAD</b><br>Borough: Bronx<br>Speed: 22.8 mph
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var poly_line_0294779b23aeec142110934c02a67e72 = L.polyline(
+                [[40.736971, -73.97477], [40.72966, -73.972181]],
+                {"bubblingMouseEvents": true, "color": "orange", "dashArray": null, "dashOffset": null, "fill": false, "fillColor": "orange", "fillOpacity": 0.2, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "noClip": false, "opacity": 0.85, "smoothFactor": 1.0, "stroke": true, "weight": 3}
+            ).addTo(feature_group_51d21dc193b3eee9c9e8f688b0238a36);
+        
+    
+            poly_line_0294779b23aeec142110934c02a67e72.bindTooltip(
+                `<div>
+                     <b>FDR S 25th St - Catherine Slip</b><br>Borough: Manhattan<br>Speed: 24.1 mph
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var poly_line_bd003e20ab98b516de2f5716d9bce55f = L.polyline(
+                [[40.70908, -73.9959], [40.70806, -73.99937]],
+                {"bubblingMouseEvents": true, "color": "orange", "dashArray": null, "dashOffset": null, "fill": false, "fillColor": "orange", "fillOpacity": 0.2, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "noClip": false, "opacity": 0.85, "smoothFactor": 1.0, "stroke": true, "weight": 3}
+            ).addTo(feature_group_51d21dc193b3eee9c9e8f688b0238a36);
+        
+    
+            poly_line_bd003e20ab98b516de2f5716d9bce55f.bindTooltip(
+                `<div>
+                     <b>FDR S Catherine Slip - BKN Bridge Manhattan Side</b><br>Borough: Manhattan<br>Speed: 24.2 mph
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var poly_line_6f8353bb4881e139bce342958baed629 = L.polyline(
+                [[40.79789, -73.91988], [40.80096, -73.92]],
+                {"bubblingMouseEvents": true, "color": "orange", "dashArray": null, "dashOffset": null, "fill": false, "fillColor": "orange", "fillOpacity": 0.2, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "noClip": false, "opacity": 0.85, "smoothFactor": 1.0, "stroke": true, "weight": 3}
+            ).addTo(feature_group_51d21dc193b3eee9c9e8f688b0238a36);
+        
+    
+            poly_line_6f8353bb4881e139bce342958baed629.bindTooltip(
+                `<div>
+                     <b>BE S TBB EXIT RAMP - MANHATTAN LIFT SPAN</b><br>Borough: Queens<br>Speed: 24.7 mph
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var poly_line_9b6aea85d051924e630775fbb3292343 = L.polyline(
+                [[40.7723, -73.91983], [40.78799, -73.92]],
+                {"bubblingMouseEvents": true, "color": "orange", "dashArray": null, "dashOffset": null, "fill": false, "fillColor": "orange", "fillOpacity": 0.2, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "noClip": false, "opacity": 0.85, "smoothFactor": 1.0, "stroke": true, "weight": 3}
+            ).addTo(feature_group_51d21dc193b3eee9c9e8f688b0238a36);
+        
+    
+            poly_line_9b6aea85d051924e630775fbb3292343.bindTooltip(
+                `<div>
+                     <b>TBB N QUEENS ANCHORAGE - MANHATTAN LIFT SPAN</b><br>Borough: Queens<br>Speed: 25.2 mph
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var poly_line_d88ca54876e94cd7f56ff54bb11e181e = L.polyline(
+                [[40.85513, -73.91865], [40.84539, -73.92532]],
+                {"bubblingMouseEvents": true, "color": "orange", "dashArray": null, "dashOffset": null, "fill": false, "fillColor": "orange", "fillOpacity": 0.2, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "noClip": false, "opacity": 0.85, "smoothFactor": 1.0, "stroke": true, "weight": 3}
+            ).addTo(feature_group_51d21dc193b3eee9c9e8f688b0238a36);
+        
+    
+            poly_line_d88ca54876e94cd7f56ff54bb11e181e.bindTooltip(
+                `<div>
+                     <b>MDE S HARLEM RIVER PARK - GWB W AMSTERDAM AVENUE LOWER LEVEL</b><br>Borough: Bronx<br>Speed: 25.2 mph
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var poly_line_81e07e97eed5db54de7f5e8430bb98cc = L.polyline(
+                [[40.69153, -73.99911], [40.7007905, -73.994881]],
+                {"bubblingMouseEvents": true, "color": "orange", "dashArray": null, "dashOffset": null, "fill": false, "fillColor": "orange", "fillOpacity": 0.2, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "noClip": false, "opacity": 0.85, "smoothFactor": 1.0, "stroke": true, "weight": 3}
+            ).addTo(feature_group_51d21dc193b3eee9c9e8f688b0238a36);
+        
+    
+            poly_line_81e07e97eed5db54de7f5e8430bb98cc.bindTooltip(
+                `<div>
+                     <b>BQE N ATLANTIC AVENUE - LEONARD STREET</b><br>Borough: Brooklyn<br>Speed: 25.2 mph
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var poly_line_410e5743ff58d9d5209917c062ba9a84 = L.polyline(
+                [[40.7606904, -73.956791], [40.7492, -73.967]],
+                {"bubblingMouseEvents": true, "color": "orange", "dashArray": null, "dashOffset": null, "fill": false, "fillColor": "orange", "fillOpacity": 0.2, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "noClip": false, "opacity": 0.85, "smoothFactor": 1.0, "stroke": true, "weight": 3}
+            ).addTo(feature_group_51d21dc193b3eee9c9e8f688b0238a36);
+        
+    
+            poly_line_410e5743ff58d9d5209917c062ba9a84.bindTooltip(
+                `<div>
+                     <b>FDR S 63rd - 25th St</b><br>Borough: Manhattan<br>Speed: 25.4 mph
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var poly_line_0a53e3754d4c5f524ae1099a2fe19276 = L.polyline(
+                [[40.7278806, -73.832761], [40.7209605, -73.826371]],
+                {"bubblingMouseEvents": true, "color": "orange", "dashArray": null, "dashOffset": null, "fill": false, "fillColor": "orange", "fillOpacity": 0.2, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "noClip": false, "opacity": 0.85, "smoothFactor": 1.0, "stroke": true, "weight": 3}
+            ).addTo(feature_group_51d21dc193b3eee9c9e8f688b0238a36);
+        
+    
+            poly_line_0a53e3754d4c5f524ae1099a2fe19276.bindTooltip(
+                `<div>
+                     <b>VWE N MP4.63 (Exit 6 - Jamaica Ave) - MP6.39 (Exit 11 Jewel Ave)</b><br>Borough: Queens<br>Speed: 26.0 mph
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var poly_line_1b2cc2db788c3d818638e60d15db1230 = L.polyline(
+                [[40.69158, -73.99929], [40.70116, -73.99]],
+                {"bubblingMouseEvents": true, "color": "orange", "dashArray": null, "dashOffset": null, "fill": false, "fillColor": "orange", "fillOpacity": 0.2, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "noClip": false, "opacity": 0.85, "smoothFactor": 1.0, "stroke": true, "weight": 3}
+            ).addTo(feature_group_51d21dc193b3eee9c9e8f688b0238a36);
+        
+    
+            poly_line_1b2cc2db788c3d818638e60d15db1230.bindTooltip(
+                `<div>
+                     <b>BQE S LEONARD STREET - ATLANTIC AVENUE</b><br>Borough: Brooklyn<br>Speed: 27.1 mph
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var poly_line_6071bbafbee02600f230d3e3c732f91a = L.polyline(
+                [[40.6757405, -74.00126], [40.68972, -73.9988]],
+                {"bubblingMouseEvents": true, "color": "orange", "dashArray": null, "dashOffset": null, "fill": false, "fillColor": "orange", "fillOpacity": 0.2, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "noClip": false, "opacity": 0.85, "smoothFactor": 1.0, "stroke": true, "weight": 3}
+            ).addTo(feature_group_51d21dc193b3eee9c9e8f688b0238a36);
+        
+    
+            poly_line_6071bbafbee02600f230d3e3c732f91a.bindTooltip(
+                `<div>
+                     <b>BQE S - GOW S ALTANTIC AVENUE - 9TH STREET</b><br>Borough: Brooklyn<br>Speed: 27.3 mph
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var poly_line_75495ff88527f283d438a11e0db64a74 = L.polyline(
+                [[40.77223, -73.919941], [40.78972, -73.926]],
+                {"bubblingMouseEvents": true, "color": "orange", "dashArray": null, "dashOffset": null, "fill": false, "fillColor": "orange", "fillOpacity": 0.2, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "noClip": false, "opacity": 0.85, "smoothFactor": 1.0, "stroke": true, "weight": 3}
+            ).addTo(feature_group_51d21dc193b3eee9c9e8f688b0238a36);
+        
+    
+            poly_line_75495ff88527f283d438a11e0db64a74.bindTooltip(
+                `<div>
+                     <b>TBB S MANHATTAN LIFT SPAN - QUEENS ANCHORAGE</b><br>Borough: Queens<br>Speed: 28.9 mph
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var poly_line_28f63a78c5e746df0f37055427eed372 = L.polyline(
+                [[40.80069, -73.92878], [40.7998905, -73.92972]],
+                {"bubblingMouseEvents": true, "color": "orange", "dashArray": null, "dashOffset": null, "fill": false, "fillColor": "orange", "fillOpacity": 0.2, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "noClip": false, "opacity": 0.85, "smoothFactor": 1.0, "stroke": true, "weight": 3}
+            ).addTo(feature_group_51d21dc193b3eee9c9e8f688b0238a36);
+        
+    
+            poly_line_28f63a78c5e746df0f37055427eed372.bindTooltip(
+                `<div>
+                     <b>FDR N - TBB E 116TH STREET - MANHATTAN TRUSS</b><br>Borough: Manhattan<br>Speed: 30.4 mph
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var poly_line_d968e7c25a15c49a09d9f5dca101e979 = L.polyline(
+                [[40.84671, -73.931941], [40.84516, -73.909371]],
+                {"bubblingMouseEvents": true, "color": "orange", "dashArray": null, "dashOffset": null, "fill": false, "fillColor": "orange", "fillOpacity": 0.2, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "noClip": false, "opacity": 0.85, "smoothFactor": 1.0, "stroke": true, "weight": 3}
+            ).addTo(feature_group_51d21dc193b3eee9c9e8f688b0238a36);
+        
+    
+            poly_line_d968e7c25a15c49a09d9f5dca101e979.bindTooltip(
+                `<div>
+                     <b>CBE W MORRIS AVE - GWB W AMSTERDAM AVE (L/LVL)</b><br>Borough: Bronx<br>Speed: 30.4 mph
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var poly_line_0e9d0cb3b03ddb7b75530db44a5eef7b = L.polyline(
+                [[40.70631, -74.01501], [40.6798, -74.00416]],
+                {"bubblingMouseEvents": true, "color": "orange", "dashArray": null, "dashOffset": null, "fill": false, "fillColor": "orange", "fillOpacity": 0.2, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "noClip": false, "opacity": 0.85, "smoothFactor": 1.0, "stroke": true, "weight": 3}
+            ).addTo(feature_group_51d21dc193b3eee9c9e8f688b0238a36);
+        
+    
+            poly_line_0e9d0cb3b03ddb7b75530db44a5eef7b.bindTooltip(
+                `<div>
+                     <b>BBT E Manhattan Portal - Toll Plaza</b><br>Borough: Manhattan<br>Speed: 30.5 mph
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var poly_line_6ce226b226d425a9fe4030f54a5358f2 = L.polyline(
+                [[40.745726, -73.97359], [40.74136, -73.95378001]],
+                {"bubblingMouseEvents": true, "color": "orange", "dashArray": null, "dashOffset": null, "fill": false, "fillColor": "orange", "fillOpacity": 0.2, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "noClip": false, "opacity": 0.85, "smoothFactor": 1.0, "stroke": true, "weight": 3}
+            ).addTo(feature_group_51d21dc193b3eee9c9e8f688b0238a36);
+        
+    
+            poly_line_6ce226b226d425a9fe4030f54a5358f2.bindTooltip(
+                `<div>
+                     <b>QMT E Manhattan Side - Toll Plaza</b><br>Borough: Manhattan<br>Speed: 30.7 mph
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var poly_line_aeb34ec7c3d902e8163dc9bde2c17966 = L.polyline(
+                [[40.8465405, -73.932021], [40.8452006, -73.91082]],
+                {"bubblingMouseEvents": true, "color": "orange", "dashArray": null, "dashOffset": null, "fill": false, "fillColor": "orange", "fillOpacity": 0.2, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "noClip": false, "opacity": 0.85, "smoothFactor": 1.0, "stroke": true, "weight": 3}
+            ).addTo(feature_group_51d21dc193b3eee9c9e8f688b0238a36);
+        
+    
+            poly_line_aeb34ec7c3d902e8163dc9bde2c17966.bindTooltip(
+                `<div>
+                     <b>CBE W MORRIS AVE - GWB W AMSTERDAM AVE (U/LVL)</b><br>Borough: Bronx<br>Speed: 31.2 mph
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var poly_line_867bba8cf38300b4754a74f2d99ded13 = L.polyline(
+                [[40.84653, -73.932031], [40.8534605, -73.961481]],
+                {"bubblingMouseEvents": true, "color": "orange", "dashArray": null, "dashOffset": null, "fill": false, "fillColor": "orange", "fillOpacity": 0.2, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "noClip": false, "opacity": 0.85, "smoothFactor": 1.0, "stroke": true, "weight": 3}
+            ).addTo(feature_group_51d21dc193b3eee9c9e8f688b0238a36);
+        
+    
+            poly_line_867bba8cf38300b4754a74f2d99ded13.bindTooltip(
+                `<div>
+                     <b>CBE W U/LEV AMSTERDAM AVE - I95 S EXP LNS</b><br>Borough: Bronx<br>Speed: 31.3 mph
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var poly_line_7442418aef6db6a5c106b7ff1bf4e758 = L.polyline(
+                [[40.68331006, -73.72663], [40.68726, -73.72485]],
+                {"bubblingMouseEvents": true, "color": "orange", "dashArray": null, "dashOffset": null, "fill": false, "fillColor": "orange", "fillOpacity": 0.2, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "noClip": false, "opacity": 0.85, "smoothFactor": 1.0, "stroke": true, "weight": 3}
+            ).addTo(feature_group_51d21dc193b3eee9c9e8f688b0238a36);
+        
+    
+            poly_line_7442418aef6db6a5c106b7ff1bf4e758.bindTooltip(
+                `<div>
+                     <b>Laurelton Pkwy N @ SSP - CIP N Hempstead Tpk</b><br>Borough: Queens<br>Speed: 31.9 mph
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var poly_line_c513514100523d374856e8fb65cf9282 = L.polyline(
+                [[40.68036, -74.00441001], [40.70609, -74.01468]],
+                {"bubblingMouseEvents": true, "color": "orange", "dashArray": null, "dashOffset": null, "fill": false, "fillColor": "orange", "fillOpacity": 0.2, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "noClip": false, "opacity": 0.85, "smoothFactor": 1.0, "stroke": true, "weight": 3}
+            ).addTo(feature_group_51d21dc193b3eee9c9e8f688b0238a36);
+        
+    
+            poly_line_c513514100523d374856e8fb65cf9282.bindTooltip(
+                `<div>
+                     <b>BBT W Toll Plaza - Manhattan Portal</b><br>Borough: Manhattan<br>Speed: 32.0 mph
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var poly_line_96ccddc5f7ff742457da8233c637086e = L.polyline(
+                [[40.66639, -73.76248], [40.6737, -73.7]],
+                {"bubblingMouseEvents": true, "color": "orange", "dashArray": null, "dashOffset": null, "fill": false, "fillColor": "orange", "fillOpacity": 0.2, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "noClip": false, "opacity": 0.85, "smoothFactor": 1.0, "stroke": true, "weight": 3}
+            ).addTo(feature_group_51d21dc193b3eee9c9e8f688b0238a36);
+        
+    
+            poly_line_96ccddc5f7ff742457da8233c637086e.bindTooltip(
+                `<div>
+                     <b>Belt Pkwy E 182nd St - Laurelton Pkwy N @ SSP</b><br>Borough: Queens<br>Speed: 32.1 mph
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var poly_line_a0b1444a440ac375f6c009b4a03c69f7 = L.polyline(
+                [[40.82495, -73.836211], [40.79715, -73.82657]],
+                {"bubblingMouseEvents": true, "color": "orange", "dashArray": null, "dashOffset": null, "fill": false, "fillColor": "orange", "fillOpacity": 0.2, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "noClip": false, "opacity": 0.85, "smoothFactor": 1.0, "stroke": true, "weight": 3}
+            ).addTo(feature_group_51d21dc193b3eee9c9e8f688b0238a36);
+        
+    
+            poly_line_a0b1444a440ac375f6c009b4a03c69f7.bindTooltip(
+                `<div>
+                     <b>CBE AMSTERDAM AVE (L/LVL) - MORRIS AVE</b><br>Borough: Bronx<br>Speed: 33.3 mph
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var poly_line_3b342e7e97eb5ad3f98c63d2ea7d1a99 = L.polyline(
+                [[40.8562805, -73.87254], [40.8298404, -73.873331]],
+                {"bubblingMouseEvents": true, "color": "orange", "dashArray": null, "dashOffset": null, "fill": false, "fillColor": "orange", "fillOpacity": 0.2, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "noClip": false, "opacity": 0.85, "smoothFactor": 1.0, "stroke": true, "weight": 3}
+            ).addTo(feature_group_51d21dc193b3eee9c9e8f688b0238a36);
+        
+    
+            poly_line_3b342e7e97eb5ad3f98c63d2ea7d1a99.bindTooltip(
+                `<div>
+                     <b>BRP S FORDHAM ROAD - WATSON AVENUE</b><br>Borough: Bronx<br>Speed: 33.3 mph
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var poly_line_e74be04972bcee44efa9e8a5b753e63f = L.polyline(
+                [[40.75719, -73.99724], [40.76608, -74.01726]],
+                {"bubblingMouseEvents": true, "color": "orange", "dashArray": null, "dashOffset": null, "fill": false, "fillColor": "orange", "fillOpacity": 0.2, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "noClip": false, "opacity": 0.85, "smoothFactor": 1.0, "stroke": true, "weight": 3}
+            ).addTo(feature_group_51d21dc193b3eee9c9e8f688b0238a36);
+        
+    
+            poly_line_e74be04972bcee44efa9e8a5b753e63f.bindTooltip(
+                `<div>
+                     <b>LINCOLN TUNNEL W NORTH TUBE NY - NJ</b><br>Borough: Manhattan<br>Speed: 33.6 mph
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var poly_line_629f4f09c46ee1711de95bebc78d96e6 = L.polyline(
+                [[40.8464305, -73.93213], [40.84503, -73.909371]],
+                {"bubblingMouseEvents": true, "color": "orange", "dashArray": null, "dashOffset": null, "fill": false, "fillColor": "orange", "fillOpacity": 0.2, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "noClip": false, "opacity": 0.85, "smoothFactor": 1.0, "stroke": true, "weight": 3}
+            ).addTo(feature_group_51d21dc193b3eee9c9e8f688b0238a36);
+        
+    
+            poly_line_629f4f09c46ee1711de95bebc78d96e6.bindTooltip(
+                `<div>
+                     <b>CBE E AMSTERDAM AVE(U/LVL) - MORRIS AVE</b><br>Borough: Bronx<br>Speed: 33.7 mph
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var poly_line_d86af2d572030e6fed9b2bc8e457b9a4 = L.polyline(
+                [[40.79932, -73.82809], [40.8148205, -73.83629]],
+                {"bubblingMouseEvents": true, "color": "green", "dashArray": null, "dashOffset": null, "fill": false, "fillColor": "green", "fillOpacity": 0.2, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "noClip": false, "opacity": 0.85, "smoothFactor": 1.0, "stroke": true, "weight": 3}
+            ).addTo(feature_group_51d21dc193b3eee9c9e8f688b0238a36);
+        
+    
+            poly_line_d86af2d572030e6fed9b2bc8e457b9a4.bindTooltip(
+                `<div>
+                     <b>BWB N Queens Anchorage - Toll Plaza</b><br>Borough: Queens<br>Speed: 35.6 mph
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var poly_line_a276e55a77f53ddad6753d490de02bb5 = L.polyline(
+                [[40.8462505, -73.932161], [40.8531905, -73.96133]],
+                {"bubblingMouseEvents": true, "color": "green", "dashArray": null, "dashOffset": null, "fill": false, "fillColor": "green", "fillOpacity": 0.2, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "noClip": false, "opacity": 0.85, "smoothFactor": 1.0, "stroke": true, "weight": 3}
+            ).addTo(feature_group_51d21dc193b3eee9c9e8f688b0238a36);
+        
+    
+            poly_line_a276e55a77f53ddad6753d490de02bb5.bindTooltip(
+                `<div>
+                     <b>GWB E LOWER LEVEL PLAZA - CBE E LOWER LEVEL AMSTERDAM AVE</b><br>Borough: Manhattan<br>Speed: 37.1 mph
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var poly_line_db6c6c38f212e3a233ddae5dd331fcc1 = L.polyline(
+                [[40.77223, -73.919941], [40.78972, -73.926]],
+                {"bubblingMouseEvents": true, "color": "green", "dashArray": null, "dashOffset": null, "fill": false, "fillColor": "green", "fillOpacity": 0.2, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "noClip": false, "opacity": 0.85, "smoothFactor": 1.0, "stroke": true, "weight": 3}
+            ).addTo(feature_group_51d21dc193b3eee9c9e8f688b0238a36);
+        
+    
+            poly_line_db6c6c38f212e3a233ddae5dd331fcc1.bindTooltip(
+                `<div>
+                     <b>MDE S TBB EXIT RAMP - QUEENS ANCHORAGE</b><br>Borough: Queens<br>Speed: 37.2 mph
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var poly_line_289a9d121277ce1db1c9ed7a2b01a702 = L.polyline(
+                [[40.73744001, -73.85188001], [40.72977, -73.87796]],
+                {"bubblingMouseEvents": true, "color": "green", "dashArray": null, "dashOffset": null, "fill": false, "fillColor": "green", "fillOpacity": 0.2, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "noClip": false, "opacity": 0.85, "smoothFactor": 1.0, "stroke": true, "weight": 3}
+            ).addTo(feature_group_51d21dc193b3eee9c9e8f688b0238a36);
+        
+    
+            poly_line_289a9d121277ce1db1c9ed7a2b01a702.bindTooltip(
+                `<div>
+                     <b>LIE W 108TH ST - 84TH ST</b><br>Borough: Queens<br>Speed: 37.3 mph
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var poly_line_c909b85f19c05c7cf4d196084e21db72 = L.polyline(
+                [[40.772251, -73.919891], [40.7866206, -73.929511]],
+                {"bubblingMouseEvents": true, "color": "green", "dashArray": null, "dashOffset": null, "fill": false, "fillColor": "green", "fillOpacity": 0.2, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "noClip": false, "opacity": 0.85, "smoothFactor": 1.0, "stroke": true, "weight": 3}
+            ).addTo(feature_group_51d21dc193b3eee9c9e8f688b0238a36);
+        
+    
+            poly_line_c909b85f19c05c7cf4d196084e21db72.bindTooltip(
+                `<div>
+                     <b>BE S TBB EXIT RAMP - QUEENS ANCHORAGE</b><br>Borough: Queens<br>Speed: 37.4 mph
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var poly_line_5c930fe2032dd58f22f3d3b8b6ca8168 = L.polyline(
+                [[40.683644, -73.72667001], [40.66749, -73.739]],
+                {"bubblingMouseEvents": true, "color": "green", "dashArray": null, "dashOffset": null, "fill": false, "fillColor": "green", "fillOpacity": 0.2, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "noClip": false, "opacity": 0.85, "smoothFactor": 1.0, "stroke": true, "weight": 3}
+            ).addTo(feature_group_51d21dc193b3eee9c9e8f688b0238a36);
+        
+    
+            poly_line_5c930fe2032dd58f22f3d3b8b6ca8168.bindTooltip(
+                `<div>
+                     <b>Laurelton Pkwy S @ SSP - Belt Pkwy W 182nd St</b><br>Borough: Queens<br>Speed: 38.0 mph
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var poly_line_adc09eb267a27abc500a0963794beaed = L.polyline(
+                [[40.71426, -73.729261], [40.68526, -73.72634]],
+                {"bubblingMouseEvents": true, "color": "green", "dashArray": null, "dashOffset": null, "fill": false, "fillColor": "green", "fillOpacity": 0.2, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "noClip": false, "opacity": 0.85, "smoothFactor": 1.0, "stroke": true, "weight": 3}
+            ).addTo(feature_group_51d21dc193b3eee9c9e8f688b0238a36);
+        
+    
+            poly_line_adc09eb267a27abc500a0963794beaed.bindTooltip(
+                `<div>
+                     <b>CIP S Hempstead Tpk - Laurelton Pkwy @ SSP</b><br>Borough: Queens<br>Speed: 38.0 mph
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var poly_line_1a20304e8aa3f69e8cf42ffc93e8572e = L.polyline(
+                [[40.789536, -73.78631], [40.791976, -73.793]],
+                {"bubblingMouseEvents": true, "color": "green", "dashArray": null, "dashOffset": null, "fill": false, "fillColor": "green", "fillOpacity": 0.2, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "noClip": false, "opacity": 0.85, "smoothFactor": 1.0, "stroke": true, "weight": 3}
+            ).addTo(feature_group_51d21dc193b3eee9c9e8f688b0238a36);
+        
+    
+            poly_line_1a20304e8aa3f69e8cf42ffc93e8572e.bindTooltip(
+                `<div>
+                     <b>CIP N ramp to TNB - TNB Queens Anchorage</b><br>Borough: Queens<br>Speed: 39.0 mph
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var poly_line_9098b046683feeab422eded29331d661 = L.polyline(
+                [[40.72966, -73.87775], [40.737285, -73.85184001]],
+                {"bubblingMouseEvents": true, "color": "green", "dashArray": null, "dashOffset": null, "fill": false, "fillColor": "green", "fillOpacity": 0.2, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "noClip": false, "opacity": 0.85, "smoothFactor": 1.0, "stroke": true, "weight": 3}
+            ).addTo(feature_group_51d21dc193b3eee9c9e8f688b0238a36);
+        
+    
+            poly_line_9098b046683feeab422eded29331d661.bindTooltip(
+                `<div>
+                     <b>LIE E 84TH ST - 108TH ST</b><br>Borough: Queens<br>Speed: 39.1 mph
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var poly_line_3cf84dd3d4fed4a47f462524e302e93e = L.polyline(
+                [[40.814761, -73.83668], [40.79925, -73.828251]],
+                {"bubblingMouseEvents": true, "color": "green", "dashArray": null, "dashOffset": null, "fill": false, "fillColor": "green", "fillOpacity": 0.2, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "noClip": false, "opacity": 0.85, "smoothFactor": 1.0, "stroke": true, "weight": 3}
+            ).addTo(feature_group_51d21dc193b3eee9c9e8f688b0238a36);
+        
+    
+            poly_line_3cf84dd3d4fed4a47f462524e302e93e.bindTooltip(
+                `<div>
+                     <b>BWB S Toll Plaza - Queens Anchorage</b><br>Borough: Bronx<br>Speed: 41.8 mph
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var poly_line_3e78b8fc83a2c61ab941cf46cc457301 = L.polyline(
+                [[40.6077805, -74.14091], [40.60826, -74.132101]],
+                {"bubblingMouseEvents": true, "color": "green", "dashArray": null, "dashOffset": null, "fill": false, "fillColor": "green", "fillOpacity": 0.2, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "noClip": false, "opacity": 0.85, "smoothFactor": 1.0, "stroke": true, "weight": 3}
+            ).addTo(feature_group_51d21dc193b3eee9c9e8f688b0238a36);
+        
+    
+            poly_line_3e78b8fc83a2c61ab941cf46cc457301.bindTooltip(
+                `<div>
+                     <b>SIE W BRADLEY AVENUE - WOOLEY AVENUE</b><br>Borough: Staten Island<br>Speed: 41.8 mph
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var poly_line_467895ac95669dae405919e3c7c4ab93 = L.polyline(
+                [[40.8304204, -73.850811], [40.8350406, -73.866311]],
+                {"bubblingMouseEvents": true, "color": "green", "dashArray": null, "dashOffset": null, "fill": false, "fillColor": "green", "fillOpacity": 0.2, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "noClip": false, "opacity": 0.85, "smoothFactor": 1.0, "stroke": true, "weight": 3}
+            ).addTo(feature_group_51d21dc193b3eee9c9e8f688b0238a36);
+        
+    
+            poly_line_467895ac95669dae405919e3c7c4ab93.bindTooltip(
+                `<div>
+                     <b>CBE W CASTLE HILL AVENUE - TAYLOR AVENUE</b><br>Borough: Bronx<br>Speed: 42.7 mph
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var poly_line_5019e6c3f0e6ce52dc068434890ad103 = L.polyline(
+                [[40.6332305, -74.016151], [40.64103, -74.02143]],
+                {"bubblingMouseEvents": true, "color": "green", "dashArray": null, "dashOffset": null, "fill": false, "fillColor": "green", "fillOpacity": 0.2, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "noClip": false, "opacity": 0.85, "smoothFactor": 1.0, "stroke": true, "weight": 3}
+            ).addTo(feature_group_51d21dc193b3eee9c9e8f688b0238a36);
+        
+    
+            poly_line_5019e6c3f0e6ce52dc068434890ad103.bindTooltip(
+                `<div>
+                     <b>GOW S 9TH STREET - 7TH AVENUE</b><br>Borough: Brooklyn<br>Speed: 43.3 mph
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var poly_line_47c2b823294674df544a445a21c23729 = L.polyline(
+                [[40.6162405, -74.02612], [40.63336, -74.01586]],
+                {"bubblingMouseEvents": true, "color": "green", "dashArray": null, "dashOffset": null, "fill": false, "fillColor": "green", "fillOpacity": 0.2, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "noClip": false, "opacity": 0.85, "smoothFactor": 1.0, "stroke": true, "weight": 3}
+            ).addTo(feature_group_51d21dc193b3eee9c9e8f688b0238a36);
+        
+    
+            poly_line_47c2b823294674df544a445a21c23729.bindTooltip(
+                `<div>
+                     <b>GOW N 92ND STREET - 7TH AVENUE</b><br>Borough: Brooklyn<br>Speed: 43.7 mph
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var poly_line_0c6f5018c9725595fef5e177618d3b47 = L.polyline(
+                [[40.7714206, -73.83345], [40.7626006, -73.839671]],
+                {"bubblingMouseEvents": true, "color": "green", "dashArray": null, "dashOffset": null, "fill": false, "fillColor": "green", "fillOpacity": 0.2, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "noClip": false, "opacity": 0.85, "smoothFactor": 1.0, "stroke": true, "weight": 3}
+            ).addTo(feature_group_51d21dc193b3eee9c9e8f688b0238a36);
+        
+    
+            poly_line_0c6f5018c9725595fef5e177618d3b47.bindTooltip(
+                `<div>
+                     <b>Whitestone Expwy S Exit 14 (Linden Pl) - VWE S MP8.65 (Exit 13 Northern Blvd)</b><br>Borough: Queens<br>Speed: 44.5 mph
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var poly_line_a5545b75caa535285bbf084dc233f44f = L.polyline(
+                [[40.79782, -73.79339], [40.78775, -73.79135001]],
+                {"bubblingMouseEvents": true, "color": "green", "dashArray": null, "dashOffset": null, "fill": false, "fillColor": "green", "fillOpacity": 0.2, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "noClip": false, "opacity": 0.85, "smoothFactor": 1.0, "stroke": true, "weight": 3}
+            ).addTo(feature_group_51d21dc193b3eee9c9e8f688b0238a36);
+        
+    
+            poly_line_a5545b75caa535285bbf084dc233f44f.bindTooltip(
+                `<div>
+                     <b>TNB S Qns Anchorage - CIP S @ TNB</b><br>Borough: Queens<br>Speed: 45.0 mph
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var poly_line_a4250a17c0fa0c35a7830fe002f08d47 = L.polyline(
+                [[40.77125, -73.833351], [40.764281, -73.83965]],
+                {"bubblingMouseEvents": true, "color": "green", "dashArray": null, "dashOffset": null, "fill": false, "fillColor": "green", "fillOpacity": 0.2, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "noClip": false, "opacity": 0.85, "smoothFactor": 1.0, "stroke": true, "weight": 3}
+            ).addTo(feature_group_51d21dc193b3eee9c9e8f688b0238a36);
+        
+    
+            poly_line_a4250a17c0fa0c35a7830fe002f08d47.bindTooltip(
+                `<div>
+                     <b>VWE N MP8.64 (Exit 13 Northern Blvd) - Whitestone Expwy Exit 14 (Linden Pl)</b><br>Borough: Queens<br>Speed: 45.0 mph
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var poly_line_8a04eedabeb6981cea832c2702916b2b = L.polyline(
+                [[40.63089, -74.14569], [40.6217004, -74.147961]],
+                {"bubblingMouseEvents": true, "color": "green", "dashArray": null, "dashOffset": null, "fill": false, "fillColor": "green", "fillOpacity": 0.2, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "noClip": false, "opacity": 0.85, "smoothFactor": 1.0, "stroke": true, "weight": 3}
+            ).addTo(feature_group_51d21dc193b3eee9c9e8f688b0238a36);
+        
+    
+            poly_line_8a04eedabeb6981cea832c2702916b2b.bindTooltip(
+                `<div>
+                     <b>SIE E-MLK N RICHMOND AVENUE - WALKER STREET</b><br>Borough: Staten Island<br>Speed: 45.2 mph
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var poly_line_c16b80694fdb4f541ce20706c54318c1 = L.polyline(
+                [[40.8347204, -73.86593], [40.8301105, -73.850731]],
+                {"bubblingMouseEvents": true, "color": "green", "dashArray": null, "dashOffset": null, "fill": false, "fillColor": "green", "fillOpacity": 0.2, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "noClip": false, "opacity": 0.85, "smoothFactor": 1.0, "stroke": true, "weight": 3}
+            ).addTo(feature_group_51d21dc193b3eee9c9e8f688b0238a36);
+        
+    
+            poly_line_c16b80694fdb4f541ce20706c54318c1.bindTooltip(
+                `<div>
+                     <b>CBE E TAYLOR AVENUE - CASTLE HILL AVENUE</b><br>Borough: Bronx<br>Speed: 45.4 mph
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var poly_line_4b8f991142344e9e0d0252f4dea7de2e = L.polyline(
+                [[40.74877, -73.73895], [40.7380804, -73.723981]],
+                {"bubblingMouseEvents": true, "color": "green", "dashArray": null, "dashOffset": null, "fill": false, "fillColor": "green", "fillOpacity": 0.2, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "noClip": false, "opacity": 0.85, "smoothFactor": 1.0, "stroke": true, "weight": 3}
+            ).addTo(feature_group_51d21dc193b3eee9c9e8f688b0238a36);
+        
+    
+            poly_line_4b8f991142344e9e0d0252f4dea7de2e.bindTooltip(
+                `<div>
+                     <b>CIP S LIE - Hempstead Tpk</b><br>Borough: Queens<br>Speed: 45.6 mph
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var poly_line_83004f1cc2a7de9af68e1d6f345e368f = L.polyline(
+                [[40.63092, -74.14592], [40.6217506, -74.148181]],
+                {"bubblingMouseEvents": true, "color": "green", "dashArray": null, "dashOffset": null, "fill": false, "fillColor": "green", "fillOpacity": 0.2, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "noClip": false, "opacity": 0.85, "smoothFactor": 1.0, "stroke": true, "weight": 3}
+            ).addTo(feature_group_51d21dc193b3eee9c9e8f688b0238a36);
+        
+    
+            poly_line_83004f1cc2a7de9af68e1d6f345e368f.bindTooltip(
+                `<div>
+                     <b>MLK S - SIE W WALKER STREET - RICHMOND AVENUE</b><br>Borough: Staten Island<br>Speed: 45.7 mph
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var poly_line_2a0ca7a156b1f19a829ff8054c4de349 = L.polyline(
+                [[40.8242005, -73.874361], [40.8273104, -73.84998]],
+                {"bubblingMouseEvents": true, "color": "green", "dashArray": null, "dashOffset": null, "fill": false, "fillColor": "green", "fillOpacity": 0.2, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "noClip": false, "opacity": 0.85, "smoothFactor": 1.0, "stroke": true, "weight": 3}
+            ).addTo(feature_group_51d21dc193b3eee9c9e8f688b0238a36);
+        
+    
+            poly_line_2a0ca7a156b1f19a829ff8054c4de349.bindTooltip(
+                `<div>
+                     <b>BE S CASTLE HILL AVENUE - STRATFORD AVENUE</b><br>Borough: Bronx<br>Speed: 46.2 mph
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var poly_line_66b02262347be9b7817207c93351a1ac = L.polyline(
+                [[40.81763, -73.80362001], [40.81112, -73.79382001]],
+                {"bubblingMouseEvents": true, "color": "green", "dashArray": null, "dashOffset": null, "fill": false, "fillColor": "green", "fillOpacity": 0.2, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "noClip": false, "opacity": 0.85, "smoothFactor": 1.0, "stroke": true, "weight": 3}
+            ).addTo(feature_group_51d21dc193b3eee9c9e8f688b0238a36);
+        
+    
+            poly_line_66b02262347be9b7817207c93351a1ac.bindTooltip(
+                `<div>
+                     <b>TNB S Toll Plaza - Queens Anchorage</b><br>Borough: Queens<br>Speed: 46.6 mph
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var poly_line_c522871ca69f39dec8f9e88a895e5594 = L.polyline(
+                [[40.61632, -74.0263], [40.6332305, -74.016151]],
+                {"bubblingMouseEvents": true, "color": "green", "dashArray": null, "dashOffset": null, "fill": false, "fillColor": "green", "fillOpacity": 0.2, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "noClip": false, "opacity": 0.85, "smoothFactor": 1.0, "stroke": true, "weight": 3}
+            ).addTo(feature_group_51d21dc193b3eee9c9e8f688b0238a36);
+        
+    
+            poly_line_c522871ca69f39dec8f9e88a895e5594.bindTooltip(
+                `<div>
+                     <b>GOW S 7TH AVENUE - 92ND STREET</b><br>Borough: Brooklyn<br>Speed: 46.8 mph
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var poly_line_f9922cdb3523445ce9df9513a42f4874 = L.polyline(
+                [[40.797815, -73.79321], [40.81662, -73.79872]],
+                {"bubblingMouseEvents": true, "color": "green", "dashArray": null, "dashOffset": null, "fill": false, "fillColor": "green", "fillOpacity": 0.2, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "noClip": false, "opacity": 0.85, "smoothFactor": 1.0, "stroke": true, "weight": 3}
+            ).addTo(feature_group_51d21dc193b3eee9c9e8f688b0238a36);
+        
+    
+            poly_line_f9922cdb3523445ce9df9513a42f4874.bindTooltip(
+                `<div>
+                     <b>TNB N Queens Anchorage - Toll Plaza</b><br>Borough: Queens<br>Speed: 46.9 mph
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var poly_line_a7f838d3fd0c330a084fc1c1d5f8eb38 = L.polyline(
+                [[40.61072, -74.097911], [40.6056106, -74.0]],
+                {"bubblingMouseEvents": true, "color": "green", "dashArray": null, "dashOffset": null, "fill": false, "fillColor": "green", "fillOpacity": 0.2, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "noClip": false, "opacity": 0.85, "smoothFactor": 1.0, "stroke": true, "weight": 3}
+            ).addTo(feature_group_51d21dc193b3eee9c9e8f688b0238a36);
+        
+    
+            poly_line_a7f838d3fd0c330a084fc1c1d5f8eb38.bindTooltip(
+                `<div>
+                     <b>SIE W FINGERBOARD ROAD - CLOVE ROAD</b><br>Borough: Staten Island<br>Speed: 47.0 mph
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var poly_line_2a3e21cffec5e800f3206ac697be0b31 = L.polyline(
+                [[40.8302204, -73.850641], [40.8291904, -73.83548]],
+                {"bubblingMouseEvents": true, "color": "green", "dashArray": null, "dashOffset": null, "fill": false, "fillColor": "green", "fillOpacity": 0.2, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "noClip": false, "opacity": 0.85, "smoothFactor": 1.0, "stroke": true, "weight": 3}
+            ).addTo(feature_group_51d21dc193b3eee9c9e8f688b0238a36);
+        
+    
+            poly_line_2a3e21cffec5e800f3206ac697be0b31.bindTooltip(
+                `<div>
+                     <b>CBE E CASTLE HILL AVE - BE N WATERBURY AVE</b><br>Borough: Bronx<br>Speed: 47.5 mph
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var poly_line_3220cdd6767f4379f4a1780eaf5dc76c = L.polyline(
+                [[40.83037, -73.85062], [40.8300906, -73.833971]],
+                {"bubblingMouseEvents": true, "color": "green", "dashArray": null, "dashOffset": null, "fill": false, "fillColor": "green", "fillOpacity": 0.2, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "noClip": false, "opacity": 0.85, "smoothFactor": 1.0, "stroke": true, "weight": 3}
+            ).addTo(feature_group_51d21dc193b3eee9c9e8f688b0238a36);
+        
+    
+            poly_line_3220cdd6767f4379f4a1780eaf5dc76c.bindTooltip(
+                `<div>
+                     <b>BE S Griswold - Castle Hill Avenue</b><br>Borough: Bronx<br>Speed: 48.5 mph
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var poly_line_d2dd44e8a2b82eaa6338321841108d57 = L.polyline(
+                [[40.78802, -73.79003], [40.78116, -73.78489]],
+                {"bubblingMouseEvents": true, "color": "green", "dashArray": null, "dashOffset": null, "fill": false, "fillColor": "green", "fillOpacity": 0.2, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "noClip": false, "opacity": 0.85, "smoothFactor": 1.0, "stroke": true, "weight": 3}
+            ).addTo(feature_group_51d21dc193b3eee9c9e8f688b0238a36);
+        
+    
+            poly_line_d2dd44e8a2b82eaa6338321841108d57.bindTooltip(
+                `<div>
+                     <b>CVE NB LIE - WILLETS PT BLVD</b><br>Borough: Queens<br>Speed: 48.5 mph
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var poly_line_b4c166bd70456643f591ec69c327ccf3 = L.polyline(
+                [[40.8271606, -73.84993], [40.8343006, -73.82571]],
+                {"bubblingMouseEvents": true, "color": "green", "dashArray": null, "dashOffset": null, "fill": false, "fillColor": "green", "fillOpacity": 0.2, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "noClip": false, "opacity": 0.85, "smoothFactor": 1.0, "stroke": true, "weight": 3}
+            ).addTo(feature_group_51d21dc193b3eee9c9e8f688b0238a36);
+        
+    
+            poly_line_b4c166bd70456643f591ec69c327ccf3.bindTooltip(
+                `<div>
+                     <b>BE N Castle Hill Avenue - Griswold Ave</b><br>Borough: Bronx<br>Speed: 48.8 mph
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var poly_line_2aa34d863566f03629dbc4e335ee2bb4 = L.polyline(
+                [[40.62102, -74.168861], [40.6020904, -74.187711]],
+                {"bubblingMouseEvents": true, "color": "green", "dashArray": null, "dashOffset": null, "fill": false, "fillColor": "green", "fillOpacity": 0.2, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "noClip": false, "opacity": 0.85, "smoothFactor": 1.0, "stroke": true, "weight": 3}
+            ).addTo(feature_group_51d21dc193b3eee9c9e8f688b0238a36);
+        
+    
+            poly_line_2aa34d863566f03629dbc4e335ee2bb4.bindTooltip(
+                `<div>
+                     <b>WSE N-SIE E SOUTH AVENUE - SOUTH AVENUE</b><br>Borough: Staten Island<br>Speed: 49.5 mph
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var poly_line_a90dc520fc2628094701e469901a5c96 = L.polyline(
+                [[40.6167105, -74.15242], [40.6096, -74.150101]],
+                {"bubblingMouseEvents": true, "color": "green", "dashArray": null, "dashOffset": null, "fill": false, "fillColor": "green", "fillOpacity": 0.2, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "noClip": false, "opacity": 0.85, "smoothFactor": 1.0, "stroke": true, "weight": 3}
+            ).addTo(feature_group_51d21dc193b3eee9c9e8f688b0238a36);
+        
+    
+            poly_line_a90dc520fc2628094701e469901a5c96.bindTooltip(
+                `<div>
+                     <b>SIE W - MLK N WOOLEY AVENUE - WLAKER STREET</b><br>Borough: Staten Island<br>Speed: 49.7 mph
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var poly_line_e5186b56ef347f90a4bc1318a80facde = L.polyline(
+                [[40.6151706, -74.15738], [40.6211906, -74.16874]],
+                {"bubblingMouseEvents": true, "color": "green", "dashArray": null, "dashOffset": null, "fill": false, "fillColor": "green", "fillOpacity": 0.2, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "noClip": false, "opacity": 0.85, "smoothFactor": 1.0, "stroke": true, "weight": 3}
+            ).addTo(feature_group_51d21dc193b3eee9c9e8f688b0238a36);
+        
+    
+            poly_line_e5186b56ef347f90a4bc1318a80facde.bindTooltip(
+                `<div>
+                     <b>SIE W RICHMOND AVENUE - SOUTH AVENUE</b><br>Borough: Staten Island<br>Speed: 49.8 mph
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var poly_line_c41a0767363d779d61944fbcfcb9a54f = L.polyline(
+                [[40.7992604, -73.828251], [40.7817, -73.82527]],
+                {"bubblingMouseEvents": true, "color": "green", "dashArray": null, "dashOffset": null, "fill": false, "fillColor": "green", "fillOpacity": 0.2, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "noClip": false, "opacity": 0.85, "smoothFactor": 1.0, "stroke": true, "weight": 3}
+            ).addTo(feature_group_51d21dc193b3eee9c9e8f688b0238a36);
+        
+    
+            poly_line_c41a0767363d779d61944fbcfcb9a54f.bindTooltip(
+                `<div>
+                     <b>BWB S Queens Anchorage - WSE S Exit 14 (Linden Pl)</b><br>Borough: Queens<br>Speed: 50.0 mph
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var poly_line_dfefe058235876efeef5a33a47b58587 = L.polyline(
+                [[40.6210105, -74.168861], [40.6149404, -74.15748]],
+                {"bubblingMouseEvents": true, "color": "green", "dashArray": null, "dashOffset": null, "fill": false, "fillColor": "green", "fillOpacity": 0.2, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "noClip": false, "opacity": 0.85, "smoothFactor": 1.0, "stroke": true, "weight": 3}
+            ).addTo(feature_group_51d21dc193b3eee9c9e8f688b0238a36);
+        
+    
+            poly_line_dfefe058235876efeef5a33a47b58587.bindTooltip(
+                `<div>
+                     <b>SIE E SOUTH AVENUE - RICHMOND AVENUE</b><br>Borough: Staten Island<br>Speed: 50.0 mph
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var poly_line_ee904edb41e0fdea1aa4099a2f2627c8 = L.polyline(
+                [[40.7624804, -73.839391], [40.75522, -73.8382]],
+                {"bubblingMouseEvents": true, "color": "green", "dashArray": null, "dashOffset": null, "fill": false, "fillColor": "green", "fillOpacity": 0.2, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "noClip": false, "opacity": 0.85, "smoothFactor": 1.0, "stroke": true, "weight": 3}
+            ).addTo(feature_group_51d21dc193b3eee9c9e8f688b0238a36);
+        
+    
+            poly_line_ee904edb41e0fdea1aa4099a2f2627c8.bindTooltip(
+                `<div>
+                     <b>VWE N MP6.39 (Exit 11 Jewel Ave) - MP8.65 (Exit 13 Northern Blvd)</b><br>Borough: Queens<br>Speed: 50.5 mph
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var poly_line_a2f3bcb2b81cc60a6a4a0dea638fef5f = L.polyline(
+                [[40.7894406, -73.786291], [40.786331, -73.80525]],
+                {"bubblingMouseEvents": true, "color": "green", "dashArray": null, "dashOffset": null, "fill": false, "fillColor": "green", "fillOpacity": 0.2, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "noClip": false, "opacity": 0.85, "smoothFactor": 1.0, "stroke": true, "weight": 3}
+            ).addTo(feature_group_51d21dc193b3eee9c9e8f688b0238a36);
+        
+    
+            poly_line_a2f3bcb2b81cc60a6a4a0dea638fef5f.bindTooltip(
+                `<div>
+                     <b>CIP N TNB - Whitestone Expwy S Exit 14 (Linden Pl)</b><br>Borough: Queens<br>Speed: 51.0 mph
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var poly_line_31ed942576547dcbdb86a82433a91e56 = L.polyline(
+                [[40.6152105, -74.157401], [40.6077805, -74.14091]],
+                {"bubblingMouseEvents": true, "color": "green", "dashArray": null, "dashOffset": null, "fill": false, "fillColor": "green", "fillOpacity": 0.2, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "noClip": false, "opacity": 0.85, "smoothFactor": 1.0, "stroke": true, "weight": 3}
+            ).addTo(feature_group_51d21dc193b3eee9c9e8f688b0238a36);
+        
+    
+            poly_line_31ed942576547dcbdb86a82433a91e56.bindTooltip(
+                `<div>
+                     <b>SIE W WOOLEY AVENUE - RICHMOND AVENUE</b><br>Borough: Staten Island<br>Speed: 51.3 mph
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var poly_line_fcdcc43629332185b2b21f974b001444 = L.polyline(
+                [[40.5900505, -74.19356], [40.60213, -74.187981]],
+                {"bubblingMouseEvents": true, "color": "green", "dashArray": null, "dashOffset": null, "fill": false, "fillColor": "green", "fillOpacity": 0.2, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "noClip": false, "opacity": 0.85, "smoothFactor": 1.0, "stroke": true, "weight": 3}
+            ).addTo(feature_group_51d21dc193b3eee9c9e8f688b0238a36);
+        
+    
+            poly_line_fcdcc43629332185b2b21f974b001444.bindTooltip(
+                `<div>
+                     <b>WSE S SOUTH AVENUE - VICTORY BOULEVARD</b><br>Borough: Staten Island<br>Speed: 51.4 mph
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var poly_line_48d970c592013a55323d32612858e108 = L.polyline(
+                [[40.7626006, -73.839671], [40.7498406, -73.835]],
+                {"bubblingMouseEvents": true, "color": "green", "dashArray": null, "dashOffset": null, "fill": false, "fillColor": "green", "fillOpacity": 0.2, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "noClip": false, "opacity": 0.85, "smoothFactor": 1.0, "stroke": true, "weight": 3}
+            ).addTo(feature_group_51d21dc193b3eee9c9e8f688b0238a36);
+        
+    
+            poly_line_48d970c592013a55323d32612858e108.bindTooltip(
+                `<div>
+                     <b>VWE S MP8.65 (Exit 13 Northern Blvd) - MP6.39 (Exit 11 Jewel Ave)</b><br>Borough: Queens<br>Speed: 52.0 mph
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var poly_line_307d3991aa7ee58a177d301e09e8141c = L.polyline(
+                [[40.60213, -74.187981], [40.6211906, -74.1]],
+                {"bubblingMouseEvents": true, "color": "green", "dashArray": null, "dashOffset": null, "fill": false, "fillColor": "green", "fillOpacity": 0.2, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "noClip": false, "opacity": 0.85, "smoothFactor": 1.0, "stroke": true, "weight": 3}
+            ).addTo(feature_group_51d21dc193b3eee9c9e8f688b0238a36);
+        
+    
+            poly_line_307d3991aa7ee58a177d301e09e8141c.bindTooltip(
+                `<div>
+                     <b>SIE W - WSE S SOUTH AVENUE - SOUTH AVENUE</b><br>Borough: Staten Island<br>Speed: 53.3 mph
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var poly_line_68d398c43aa60520bdf3c362e9e6d78f = L.polyline(
+                [[40.61486, -74.15738], [40.60757, -74.1409]],
+                {"bubblingMouseEvents": true, "color": "green", "dashArray": null, "dashOffset": null, "fill": false, "fillColor": "green", "fillOpacity": 0.2, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "noClip": false, "opacity": 0.85, "smoothFactor": 1.0, "stroke": true, "weight": 3}
+            ).addTo(feature_group_51d21dc193b3eee9c9e8f688b0238a36);
+        
+    
+            poly_line_68d398c43aa60520bdf3c362e9e6d78f.bindTooltip(
+                `<div>
+                     <b>SIE E RICHMOND AVENUE - WOOLEY AVENUE</b><br>Borough: Staten Island<br>Speed: 53.8 mph
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var poly_line_f836f47c40985bb9d9639bbb2ab545be = L.polyline(
+                [[40.8240706, -73.874311], [40.8271806, -73.84994]],
+                {"bubblingMouseEvents": true, "color": "green", "dashArray": null, "dashOffset": null, "fill": false, "fillColor": "green", "fillOpacity": 0.2, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "noClip": false, "opacity": 0.85, "smoothFactor": 1.0, "stroke": true, "weight": 3}
+            ).addTo(feature_group_51d21dc193b3eee9c9e8f688b0238a36);
+        
+    
+            poly_line_f836f47c40985bb9d9639bbb2ab545be.bindTooltip(
+                `<div>
+                     <b>BE N STRATFORD AVENUE - CASTLE HILL AVE</b><br>Borough: Bronx<br>Speed: 55.7 mph
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var poly_line_e7707350cb8aca4d53bd23e849340c78 = L.polyline(
+                [[40.8859405, -73.89676], [40.90706, -73.87806]],
+                {"bubblingMouseEvents": true, "color": "green", "dashArray": null, "dashOffset": null, "fill": false, "fillColor": "green", "fillOpacity": 0.2, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "noClip": false, "opacity": 0.85, "smoothFactor": 1.0, "stroke": true, "weight": 3}
+            ).addTo(feature_group_51d21dc193b3eee9c9e8f688b0238a36);
+        
+    
+            poly_line_e7707350cb8aca4d53bd23e849340c78.bindTooltip(
+                `<div>
+                     <b>I-87 NYST S Exit 1 - MDE S Van Cortlandt Park</b><br>Borough: Bronx<br>Speed: 57.3 mph
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var poly_line_8adb4ed3fddf29634363f9c722105dc2 = L.polyline(
+                [[40.6020904, -74.1877], [40.5902, -74.19332]],
+                {"bubblingMouseEvents": true, "color": "green", "dashArray": null, "dashOffset": null, "fill": false, "fillColor": "green", "fillOpacity": 0.2, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "noClip": false, "opacity": 0.85, "smoothFactor": 1.0, "stroke": true, "weight": 3}
+            ).addTo(feature_group_51d21dc193b3eee9c9e8f688b0238a36);
+        
+    
+            poly_line_8adb4ed3fddf29634363f9c722105dc2.bindTooltip(
+                `<div>
+                     <b>WSE N VICTORY BLVD - SOUTH AVENUE</b><br>Borough: Staten Island<br>Speed: 58.3 mph
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            feature_group_51d21dc193b3eee9c9e8f688b0238a36.addTo(map_86439a219ffe5901afdf52830b48d190);
+        
+    
+            var feature_group_e75caa826c44949bca1725ffecb10d11 = L.featureGroup(
+                {
+}
+            );
+        
+    
+            var circle_marker_e7f92fb1e190988be52eb1a3ca286b43 = L.circleMarker(
+                [40.761322500000006, -74.0063925],
+                {"bubblingMouseEvents": true, "color": "#444444", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#ff9900", "fillOpacity": 0.8, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 12.632124053174621, "stroke": true, "weight": 1.0}
+            ).addTo(feature_group_e75caa826c44949bca1725ffecb10d11);
+        
+    
+            circle_marker_e7f92fb1e190988be52eb1a3ca286b43.bindTooltip(
+                `<div>
+                     <b style='font-size:13px'>LINCOLN TUNNEL W NORTH TUBE NY - NJ</b><br>Borough: Manhattan<br>Speed: 33.6 mph<br><br><b>Density</b>            ███░░░░░░░ 0.31<br><b>Centrality</b>         ████░░░░░░ 0.42<br><b>Spectral centrality</b> ░░░░░░░░░░ 0.00<br><br><i>Size=Density · Fill=Centrality · Border=Spectral</i>
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_bededa49de4439d462633a217e31c906 = L.circleMarker(
+                [40.784445266666665, -73.7864945],
+                {"bubblingMouseEvents": true, "color": "#4f4f4f", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#33cc66", "fillOpacity": 0.8, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 10.728500898507596, "stroke": true, "weight": 1.4347162754410974}
+            ).addTo(feature_group_e75caa826c44949bca1725ffecb10d11);
+        
+    
+            circle_marker_bededa49de4439d462633a217e31c906.bindTooltip(
+                `<div>
+                     <b style='font-size:13px'>CVE NB LIE - WILLETS PT BLVD</b><br>Borough: Queens<br>Speed: 48.5 mph<br><br><b>Density</b>            ██░░░░░░░░ 0.23<br><b>Centrality</b>         ██░░░░░░░░ 0.17<br><b>Spectral centrality</b> █░░░░░░░░░ 0.06<br><br><i>Size=Density · Fill=Centrality · Border=Spectral</i>
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_e04d80fedc47a420d0e70515c320d743 = L.circleMarker(
+                [40.790641667500005, -73.79255833750001],
+                {"bubblingMouseEvents": true, "color": "#4f4f4f", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#33cc66", "fillOpacity": 0.8, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 26.05282149454463, "stroke": true, "weight": 1.4347162754410971}
+            ).addTo(feature_group_e75caa826c44949bca1725ffecb10d11);
+        
+    
+            circle_marker_e04d80fedc47a420d0e70515c320d743.bindTooltip(
+                `<div>
+                     <b style='font-size:13px'>TNB S Qns Anchorage - CIP S @ TNB</b><br>Borough: Queens<br>Speed: 45.0 mph<br><br><b>Density</b>            ████████░░ 0.84<br><b>Centrality</b>         ██░░░░░░░░ 0.23<br><b>Spectral centrality</b> █░░░░░░░░░ 0.06<br><br><i>Size=Density · Fill=Centrality · Border=Spectral</i>
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_0956fecab63a1adb27fb376256013740 = L.circleMarker(
+                [40.7338408, -73.86418200400001],
+                {"bubblingMouseEvents": true, "color": "#444444", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#33cc66", "fillOpacity": 0.8, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 13.974440932857387, "stroke": true, "weight": 1.0}
+            ).addTo(feature_group_e75caa826c44949bca1725ffecb10d11);
+        
+    
+            circle_marker_0956fecab63a1adb27fb376256013740.bindTooltip(
+                `<div>
+                     <b style='font-size:13px'>LIE E 84TH ST - 108TH ST</b><br>Borough: Queens<br>Speed: 39.1 mph<br><br><b>Density</b>            ████░░░░░░ 0.36<br><b>Centrality</b>         ███░░░░░░░ 0.33<br><b>Spectral centrality</b> ░░░░░░░░░░ 0.00<br><br><i>Size=Density · Fill=Centrality · Border=Spectral</i>
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_86cbbb3ad85783fccfb751e364e246a8 = L.circleMarker(
+                [40.806658608333336, -73.93048883333334],
+                {"bubblingMouseEvents": true, "color": "#444444", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#ff9900", "fillOpacity": 0.8, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 17.870125850965543, "stroke": true, "weight": 1.0000000000000027}
+            ).addTo(feature_group_e75caa826c44949bca1725ffecb10d11);
+        
+    
+            circle_marker_86cbbb3ad85783fccfb751e364e246a8.bindTooltip(
+                `<div>
+                     <b style='font-size:13px'>FDR N - TBB E 116TH STREET - MANHATTAN TRUSS</b><br>Borough: Manhattan<br>Speed: 30.4 mph<br><br><b>Density</b>            █████░░░░░ 0.51<br><b>Centrality</b>         █████░░░░░ 0.48<br><b>Spectral centrality</b> ░░░░░░░░░░ 0.00<br><br><i>Size=Density · Fill=Centrality · Border=Spectral</i>
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_8fa524e58ffe6c4ecd2517464e76ec2b = L.circleMarker(
+                [40.801046423076926, -73.93030246153846],
+                {"bubblingMouseEvents": true, "color": "#444444", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#ff3333", "fillOpacity": 0.8, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 12.849815855688181, "stroke": true, "weight": 1.0000000000000027}
+            ).addTo(feature_group_e75caa826c44949bca1725ffecb10d11);
+        
+    
+            circle_marker_8fa524e58ffe6c4ecd2517464e76ec2b.bindTooltip(
+                `<div>
+                     <b style='font-size:13px'>TBB W - FDR S MANHATTAN TRUSS - E116TH STREET</b><br>Borough: Manhattan<br>Speed: 19.7 mph<br><br><b>Density</b>            ███░░░░░░░ 0.31<br><b>Centrality</b>         ███████░░░ 0.66<br><b>Spectral centrality</b> ░░░░░░░░░░ 0.00<br><br><i>Size=Density · Fill=Centrality · Border=Spectral</i>
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_9cb3477cafa88d90e07d58cc63f1fddf = L.circleMarker(
+                [40.781178730769234, -73.92609815384616],
+                {"bubblingMouseEvents": true, "color": "#797979", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#ff9900", "fillOpacity": 0.8, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 7.442662099953441, "stroke": true, "weight": 3.006640244123168}
+            ).addTo(feature_group_e75caa826c44949bca1725ffecb10d11);
+        
+    
+            circle_marker_9cb3477cafa88d90e07d58cc63f1fddf.bindTooltip(
+                `<div>
+                     <b style='font-size:13px'>TBB N QUEENS ANCHORAGE - MANHATTAN LIFT SPAN</b><br>Borough: Queens<br>Speed: 25.2 mph<br><br><b>Density</b>            █░░░░░░░░░ 0.10<br><b>Centrality</b>         ██████░░░░ 0.57<br><b>Spectral centrality</b> ███░░░░░░░ 0.29<br><br><i>Size=Density · Fill=Centrality · Border=Spectral</i>
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_de040d189a7c21f4f39dddc091e85c9e = L.circleMarker(
+                [40.78171097692307, -73.92712184615385],
+                {"bubblingMouseEvents": true, "color": "#797979", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#ff9900", "fillOpacity": 0.8, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 11.237995749674921, "stroke": true, "weight": 3.006640244123167}
+            ).addTo(feature_group_e75caa826c44949bca1725ffecb10d11);
+        
+    
+            circle_marker_de040d189a7c21f4f39dddc091e85c9e.bindTooltip(
+                `<div>
+                     <b style='font-size:13px'>MDE S TBB EXIT RAMP - QUEENS ANCHORAGE</b><br>Borough: Queens<br>Speed: 37.2 mph<br><br><b>Density</b>            ██░░░░░░░░ 0.25<br><b>Centrality</b>         ████░░░░░░ 0.36<br><b>Spectral centrality</b> ███░░░░░░░ 0.29<br><br><i>Size=Density · Fill=Centrality · Border=Spectral</i>
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_779acc085a79ad586d188a3687b45653 = L.circleMarker(
+                [40.78063363333333, -73.92685783333333],
+                {"bubblingMouseEvents": true, "color": "#797979", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#ff9900", "fillOpacity": 0.8, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 9.174409776050307, "stroke": true, "weight": 3.006640244123164}
+            ).addTo(feature_group_e75caa826c44949bca1725ffecb10d11);
+        
+    
+            circle_marker_779acc085a79ad586d188a3687b45653.bindTooltip(
+                `<div>
+                     <b style='font-size:13px'>BE S TBB EXIT RAMP - QUEENS ANCHORAGE</b><br>Borough: Queens<br>Speed: 37.4 mph<br><br><b>Density</b>            ██░░░░░░░░ 0.17<br><b>Centrality</b>         ████░░░░░░ 0.36<br><b>Spectral centrality</b> ███░░░░░░░ 0.29<br><br><i>Size=Density · Fill=Centrality · Border=Spectral</i>
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_23fe26f744d80e5e631cac373edd2143 = L.circleMarker(
+                [40.798487953846156, -73.92228492307693],
+                {"bubblingMouseEvents": true, "color": "#444444", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#ff9900", "fillOpacity": 0.8, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 11.32389864108035, "stroke": true, "weight": 1.0}
+            ).addTo(feature_group_e75caa826c44949bca1725ffecb10d11);
+        
+    
+            circle_marker_23fe26f744d80e5e631cac373edd2143.bindTooltip(
+                `<div>
+                     <b style='font-size:13px'>BE S TBB EXIT RAMP - MANHATTAN LIFT SPAN</b><br>Borough: Queens<br>Speed: 24.7 mph<br><br><b>Density</b>            ███░░░░░░░ 0.25<br><b>Centrality</b>         ██████░░░░ 0.58<br><b>Spectral centrality</b> ░░░░░░░░░░ 0.00<br><br><i>Size=Density · Fill=Centrality · Border=Spectral</i>
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_98c855ffc5b14d65b1c1e58f35732261 = L.circleMarker(
+                [40.78171097692307, -73.92712184615385],
+                {"bubblingMouseEvents": true, "color": "#797979", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#ff9900", "fillOpacity": 0.8, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 7.84937988339801, "stroke": true, "weight": 3.0066402441231674}
+            ).addTo(feature_group_e75caa826c44949bca1725ffecb10d11);
+        
+    
+            circle_marker_98c855ffc5b14d65b1c1e58f35732261.bindTooltip(
+                `<div>
+                     <b style='font-size:13px'>TBB S MANHATTAN LIFT SPAN - QUEENS ANCHORAGE</b><br>Borough: Queens<br>Speed: 28.9 mph<br><br><b>Density</b>            █░░░░░░░░░ 0.11<br><b>Centrality</b>         █████░░░░░ 0.51<br><b>Spectral centrality</b> ███░░░░░░░ 0.29<br><br><i>Size=Density · Fill=Centrality · Border=Spectral</i>
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_9e8a8e14d00e7c62479e3613dc225189 = L.circleMarker(
+                [40.78993883333333, -73.79081500333334],
+                {"bubblingMouseEvents": true, "color": "#444444", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#ff9900", "fillOpacity": 0.8, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 22.569284921738298, "stroke": true, "weight": 1.0000000000000004}
+            ).addTo(feature_group_e75caa826c44949bca1725ffecb10d11);
+        
+    
+            circle_marker_9e8a8e14d00e7c62479e3613dc225189.bindTooltip(
+                `<div>
+                     <b style='font-size:13px'>CIP N ramp to TNB - TNB Queens Anchorage</b><br>Borough: Queens<br>Speed: 39.0 mph<br><br><b>Density</b>            ███████░░░ 0.70<br><b>Centrality</b>         ███░░░░░░░ 0.33<br><b>Spectral centrality</b> ░░░░░░░░░░ 0.00<br><br><i>Size=Density · Fill=Centrality · Border=Spectral</i>
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_530e1de9d7245450750e12b261fa1273 = L.circleMarker(
+                [40.715545863636365, -74.01363400000001],
+                {"bubblingMouseEvents": true, "color": "#8e8e8e", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#ff3333", "fillOpacity": 0.8, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 6.103446603872558, "stroke": true, "weight": 3.7904163437113056}
+            ).addTo(feature_group_e75caa826c44949bca1725ffecb10d11);
+        
+    
+            circle_marker_530e1de9d7245450750e12b261fa1273.bindTooltip(
+                `<div>
+                     <b style='font-size:13px'>West St S Spring St - BBT Manhattan Portal outbound</b><br>Borough: Manhattan<br>Speed: 14.0 mph<br><br><b>Density</b>            ░░░░░░░░░░ 0.04<br><b>Centrality</b>         ████████░░ 0.76<br><b>Spectral centrality</b> ████░░░░░░ 0.40<br><br><i>Size=Density · Fill=Centrality · Border=Spectral</i>
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_fe4cb747e7d9ce806547cfe151a0008b = L.circleMarker(
+                [40.8101153625, -73.834745375],
+                {"bubblingMouseEvents": true, "color": "#8e8e8e", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#33cc66", "fillOpacity": 0.8, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 13.763453512515778, "stroke": true, "weight": 3.7746013698725727}
+            ).addTo(feature_group_e75caa826c44949bca1725ffecb10d11);
+        
+    
+            circle_marker_fe4cb747e7d9ce806547cfe151a0008b.bindTooltip(
+                `<div>
+                     <b style='font-size:13px'>BWB S Toll Plaza - Queens Anchorage</b><br>Borough: Bronx<br>Speed: 41.8 mph<br><br><b>Density</b>            ████░░░░░░ 0.35<br><b>Centrality</b>         ███░░░░░░░ 0.28<br><b>Spectral centrality</b> ████░░░░░░ 0.40<br><br><i>Size=Density · Fill=Centrality · Border=Spectral</i>
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_afaa3d8b6bd98b284ef0961d5acb3f5c = L.circleMarker(
+                [40.8085303375, -73.833625375],
+                {"bubblingMouseEvents": true, "color": "#8e8e8e", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#ff9900", "fillOpacity": 0.8, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 8.405475283656958, "stroke": true, "weight": 3.77460136987258}
+            ).addTo(feature_group_e75caa826c44949bca1725ffecb10d11);
+        
+    
+            circle_marker_afaa3d8b6bd98b284ef0961d5acb3f5c.bindTooltip(
+                `<div>
+                     <b style='font-size:13px'>BWB N Queens Anchorage - Toll Plaza</b><br>Borough: Queens<br>Speed: 35.6 mph<br><br><b>Density</b>            █░░░░░░░░░ 0.14<br><b>Centrality</b>         ████░░░░░░ 0.39<br><b>Spectral centrality</b> ████░░░░░░ 0.40<br><br><i>Size=Density · Fill=Centrality · Border=Spectral</i>
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_06a463a3d1c39986bfde5defa5c02c1c = L.circleMarker(
+                [40.69420146, -74.011339023],
+                {"bubblingMouseEvents": true, "color": "#8e8e8e", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#ff9900", "fillOpacity": 0.8, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 7.69478183730476, "stroke": true, "weight": 3.7904163437113363}
+            ).addTo(feature_group_e75caa826c44949bca1725ffecb10d11);
+        
+    
+            circle_marker_06a463a3d1c39986bfde5defa5c02c1c.bindTooltip(
+                `<div>
+                     <b style='font-size:13px'>BBT W Toll Plaza - Manhattan Portal</b><br>Borough: Manhattan<br>Speed: 32.0 mph<br><br><b>Density</b>            █░░░░░░░░░ 0.11<br><b>Centrality</b>         █████░░░░░ 0.45<br><b>Spectral centrality</b> ████░░░░░░ 0.40<br><br><i>Size=Density · Fill=Centrality · Border=Spectral</i>
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_23b579b54c44073fcb0c8dd8bdd691eb = L.circleMarker(
+                [40.69471615384615, -74.01165153923077],
+                {"bubblingMouseEvents": true, "color": "#8e8e8e", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#ff9900", "fillOpacity": 0.8, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 7.961326947712074, "stroke": true, "weight": 3.79041634371133}
+            ).addTo(feature_group_e75caa826c44949bca1725ffecb10d11);
+        
+    
+            circle_marker_23b579b54c44073fcb0c8dd8bdd691eb.bindTooltip(
+                `<div>
+                     <b style='font-size:13px'>BBT E Manhattan Portal - Toll Plaza</b><br>Borough: Manhattan<br>Speed: 30.5 mph<br><br><b>Density</b>            █░░░░░░░░░ 0.12<br><b>Centrality</b>         █████░░░░░ 0.48<br><b>Spectral centrality</b> ████░░░░░░ 0.40<br><br><i>Size=Density · Fill=Centrality · Border=Spectral</i>
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_fb630ba0c7dbefe57d051c2b42122866 = L.circleMarker(
+                [40.81093108333334, -73.79499167],
+                {"bubblingMouseEvents": true, "color": "#4f4f4f", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#33cc66", "fillOpacity": 0.8, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 11.441252869437445, "stroke": true, "weight": 1.4347162754410974}
+            ).addTo(feature_group_e75caa826c44949bca1725ffecb10d11);
+        
+    
+            circle_marker_fb630ba0c7dbefe57d051c2b42122866.bindTooltip(
+                `<div>
+                     <b style='font-size:13px'>TNB N Queens Anchorage - Toll Plaza</b><br>Borough: Queens<br>Speed: 46.9 mph<br><br><b>Density</b>            ███░░░░░░░ 0.26<br><b>Centrality</b>         ██░░░░░░░░ 0.20<br><b>Spectral centrality</b> █░░░░░░░░░ 0.06<br><br><i>Size=Density · Fill=Centrality · Border=Spectral</i>
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_f54d388b4d815e44fe8d5a63d6ba4e15 = L.circleMarker(
+                [40.81499683333333, -73.79769750416666],
+                {"bubblingMouseEvents": true, "color": "#444444", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#33cc66", "fillOpacity": 0.8, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 13.552201569237456, "stroke": true, "weight": 1.0}
+            ).addTo(feature_group_e75caa826c44949bca1725ffecb10d11);
+        
+    
+            circle_marker_f54d388b4d815e44fe8d5a63d6ba4e15.bindTooltip(
+                `<div>
+                     <b style='font-size:13px'>TNB S Toll Plaza - Queens Anchorage</b><br>Borough: Queens<br>Speed: 46.6 mph<br><br><b>Density</b>            ███░░░░░░░ 0.34<br><b>Centrality</b>         ██░░░░░░░░ 0.20<br><b>Spectral centrality</b> ░░░░░░░░░░ 0.00<br><br><i>Size=Density · Fill=Centrality · Border=Spectral</i>
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_4b484442466b6ee45091f8270ac482a4 = L.circleMarker(
+                [40.74406290909091, -73.96478182363636],
+                {"bubblingMouseEvents": true, "color": "#444444", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#ff9900", "fillOpacity": 0.8, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 10.421072730090607, "stroke": true, "weight": 1.0}
+            ).addTo(feature_group_e75caa826c44949bca1725ffecb10d11);
+        
+    
+            circle_marker_4b484442466b6ee45091f8270ac482a4.bindTooltip(
+                `<div>
+                     <b style='font-size:13px'>QMT E Manhattan Side - Toll Plaza</b><br>Borough: Manhattan<br>Speed: 30.7 mph<br><br><b>Density</b>            ██░░░░░░░░ 0.22<br><b>Centrality</b>         █████░░░░░ 0.47<br><b>Spectral centrality</b> ░░░░░░░░░░ 0.00<br><br><i>Size=Density · Fill=Centrality · Border=Spectral</i>
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_e82946d689232c57cebc51bb93bc4c60 = L.circleMarker(
+                [40.60903294285714, -74.14761299999999],
+                {"bubblingMouseEvents": true, "color": "#ececec", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#33cc66", "fillOpacity": 0.8, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 19.793631879254878, "stroke": true, "weight": 7.325141065214499}
+            ).addTo(feature_group_e75caa826c44949bca1725ffecb10d11);
+        
+    
+            circle_marker_e82946d689232c57cebc51bb93bc4c60.bindTooltip(
+                `<div>
+                     <b style='font-size:13px'>SIE E RICHMOND AVENUE - WOOLEY AVENUE</b><br>Borough: Staten Island<br>Speed: 53.8 mph<br><br><b>Density</b>            ██████░░░░ 0.59<br><b>Centrality</b>         █░░░░░░░░░ 0.08<br><b>Spectral centrality</b> █████████░ 0.90<br><br><i>Size=Density · Fill=Centrality · Border=Spectral</i>
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_6f1226e2ad5fab72652560b3a29a9e54 = L.circleMarker(
+                [40.61806436, -74.16295640000001],
+                {"bubblingMouseEvents": true, "color": "#ececec", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#33cc66", "fillOpacity": 0.8, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 29.72728740271646, "stroke": true, "weight": 7.325141065214485}
+            ).addTo(feature_group_e75caa826c44949bca1725ffecb10d11);
+        
+    
+            circle_marker_6f1226e2ad5fab72652560b3a29a9e54.bindTooltip(
+                `<div>
+                     <b style='font-size:13px'>SIE E SOUTH AVENUE - RICHMOND AVENUE</b><br>Borough: Staten Island<br>Speed: 50.0 mph<br><br><b>Density</b>            ██████████ 0.99<br><b>Centrality</b>         █░░░░░░░░░ 0.14<br><b>Spectral centrality</b> █████████░ 0.90<br><br><i>Size=Density · Fill=Centrality · Border=Spectral</i>
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_be2c01826797017f40cfd6c05a09f30a = L.circleMarker(
+                [40.61529228, -74.1768046],
+                {"bubblingMouseEvents": true, "color": "#ececec", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#33cc66", "fillOpacity": 0.8, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 15.45316448932369, "stroke": true, "weight": 7.325141065214482}
+            ).addTo(feature_group_e75caa826c44949bca1725ffecb10d11);
+        
+    
+            circle_marker_be2c01826797017f40cfd6c05a09f30a.bindTooltip(
+                `<div>
+                     <b style='font-size:13px'>WSE N-SIE E SOUTH AVENUE - SOUTH AVENUE</b><br>Borough: Staten Island<br>Speed: 49.5 mph<br><br><b>Density</b>            ████░░░░░░ 0.42<br><b>Centrality</b>         ██░░░░░░░░ 0.15<br><b>Spectral centrality</b> █████████░ 0.90<br><br><i>Size=Density · Fill=Centrality · Border=Spectral</i>
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_a153a5d9d9551fb93488dff3ffd5a1e0 = L.circleMarker(
+                [40.61579561538462, -74.17209515384616],
+                {"bubblingMouseEvents": true, "color": "#ececec", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#33cc66", "fillOpacity": 0.8, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 14.749081800418406, "stroke": true, "weight": 7.325141065214485}
+            ).addTo(feature_group_e75caa826c44949bca1725ffecb10d11);
+        
+    
+            circle_marker_a153a5d9d9551fb93488dff3ffd5a1e0.bindTooltip(
+                `<div>
+                     <b style='font-size:13px'>SIE W - WSE S SOUTH AVENUE - SOUTH AVENUE</b><br>Borough: Staten Island<br>Speed: 53.3 mph<br><br><b>Density</b>            ████░░░░░░ 0.39<br><b>Centrality</b>         █░░░░░░░░░ 0.09<br><b>Spectral centrality</b> █████████░ 0.90<br><br><i>Size=Density · Fill=Centrality · Border=Spectral</i>
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_9591e28172c04a2982788e4de93bbea1 = L.circleMarker(
+                [40.59675585714286, -74.19108457142856],
+                {"bubblingMouseEvents": true, "color": "#ececec", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#33cc66", "fillOpacity": 0.8, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 30.0, "stroke": true, "weight": 7.325141065214481}
+            ).addTo(feature_group_e75caa826c44949bca1725ffecb10d11);
+        
+    
+            circle_marker_9591e28172c04a2982788e4de93bbea1.bindTooltip(
+                `<div>
+                     <b style='font-size:13px'>WSE S SOUTH AVENUE - VICTORY BOULEVARD</b><br>Borough: Staten Island<br>Speed: 51.4 mph<br><br><b>Density</b>            ██████████ 1.00<br><b>Centrality</b>         █░░░░░░░░░ 0.12<br><b>Spectral centrality</b> █████████░ 0.90<br><br><i>Size=Density · Fill=Centrality · Border=Spectral</i>
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_0c90cff580112e2ac923dcac9e52bd01 = L.circleMarker(
+                [40.60809027692308, -74.08057553846155],
+                {"bubblingMouseEvents": true, "color": "#444444", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#33cc66", "fillOpacity": 0.8, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 12.345047284143284, "stroke": true, "weight": 1.0}
+            ).addTo(feature_group_e75caa826c44949bca1725ffecb10d11);
+        
+    
+            circle_marker_0c90cff580112e2ac923dcac9e52bd01.bindTooltip(
+                `<div>
+                     <b style='font-size:13px'>SIE W FINGERBOARD ROAD - CLOVE ROAD</b><br>Borough: Staten Island<br>Speed: 47.0 mph<br><br><b>Density</b>            ███░░░░░░░ 0.29<br><b>Centrality</b>         ██░░░░░░░░ 0.19<br><b>Spectral centrality</b> ░░░░░░░░░░ 0.00<br><br><i>Size=Density · Fill=Centrality · Border=Spectral</i>
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_6bcdef15c30e9436e30f7598e23373eb = L.circleMarker(
+                [40.608020249999996, -74.1365055],
+                {"bubblingMouseEvents": true, "color": "#ececec", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#33cc66", "fillOpacity": 0.8, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 27.220404209863602, "stroke": true, "weight": 7.325141065214515}
+            ).addTo(feature_group_e75caa826c44949bca1725ffecb10d11);
+        
+    
+            circle_marker_6bcdef15c30e9436e30f7598e23373eb.bindTooltip(
+                `<div>
+                     <b style='font-size:13px'>SIE W BRADLEY AVENUE - WOOLEY AVENUE</b><br>Borough: Staten Island<br>Speed: 41.8 mph<br><br><b>Density</b>            █████████░ 0.89<br><b>Centrality</b>         ███░░░░░░░ 0.28<br><b>Spectral centrality</b> █████████░ 0.90<br><br><i>Size=Density · Fill=Centrality · Border=Spectral</i>
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_cd65856a800cb073cb2871118691108c = L.circleMarker(
+                [40.6096940125, -74.148516625],
+                {"bubblingMouseEvents": true, "color": "#ececec", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#33cc66", "fillOpacity": 0.8, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 15.999841353186868, "stroke": true, "weight": 7.325141065214488}
+            ).addTo(feature_group_e75caa826c44949bca1725ffecb10d11);
+        
+    
+            circle_marker_cd65856a800cb073cb2871118691108c.bindTooltip(
+                `<div>
+                     <b style='font-size:13px'>SIE W WOOLEY AVENUE - RICHMOND AVENUE</b><br>Borough: Staten Island<br>Speed: 51.3 mph<br><br><b>Density</b>            ████░░░░░░ 0.44<br><b>Centrality</b>         █░░░░░░░░░ 0.12<br><b>Spectral centrality</b> █████████░ 0.90<br><br><i>Size=Density · Fill=Centrality · Border=Spectral</i>
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_89e124af20fe5ce4aac2861e3339dd36 = L.circleMarker(
+                [40.62607615833333, -74.14639966666667],
+                {"bubblingMouseEvents": true, "color": "#444444", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#33cc66", "fillOpacity": 0.8, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 7.476243353427314, "stroke": true, "weight": 1.000000000000012}
+            ).addTo(feature_group_e75caa826c44949bca1725ffecb10d11);
+        
+    
+            circle_marker_89e124af20fe5ce4aac2861e3339dd36.bindTooltip(
+                `<div>
+                     <b style='font-size:13px'>MLK S - SIE W WALKER STREET - RICHMOND AVENUE</b><br>Borough: Staten Island<br>Speed: 45.7 mph<br><br><b>Density</b>            █░░░░░░░░░ 0.10<br><b>Centrality</b>         ██░░░░░░░░ 0.22<br><b>Spectral centrality</b> ░░░░░░░░░░ 0.00<br><br><i>Size=Density · Fill=Centrality · Border=Spectral</i>
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_45fd6fe7265cf449d73b0e91fed0d0c7 = L.circleMarker(
+                [40.61938375, -74.16493516666667],
+                {"bubblingMouseEvents": true, "color": "#ececec", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#33cc66", "fillOpacity": 0.8, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 24.804552338864212, "stroke": true, "weight": 7.325141065214486}
+            ).addTo(feature_group_e75caa826c44949bca1725ffecb10d11);
+        
+    
+            circle_marker_45fd6fe7265cf449d73b0e91fed0d0c7.bindTooltip(
+                `<div>
+                     <b style='font-size:13px'>SIE W RICHMOND AVENUE - SOUTH AVENUE</b><br>Borough: Staten Island<br>Speed: 49.8 mph<br><br><b>Density</b>            ████████░░ 0.79<br><b>Centrality</b>         █░░░░░░░░░ 0.15<br><b>Spectral centrality</b> █████████░ 0.90<br><br><i>Size=Density · Fill=Centrality · Border=Spectral</i>
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_9a2619dc8591f2873f8add901c9d6952 = L.circleMarker(
+                [40.5955438, -74.19131683333333],
+                {"bubblingMouseEvents": true, "color": "#ececec", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#33cc66", "fillOpacity": 0.8, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 27.113699461004394, "stroke": true, "weight": 7.325141065214485}
+            ).addTo(feature_group_e75caa826c44949bca1725ffecb10d11);
+        
+    
+            circle_marker_9a2619dc8591f2873f8add901c9d6952.bindTooltip(
+                `<div>
+                     <b style='font-size:13px'>WSE N VICTORY BLVD - SOUTH AVENUE</b><br>Borough: Staten Island<br>Speed: 58.3 mph<br><br><b>Density</b>            █████████░ 0.88<br><b>Centrality</b>         ░░░░░░░░░░ 0.00<br><b>Spectral centrality</b> █████████░ 0.90<br><br><i>Size=Density · Fill=Centrality · Border=Spectral</i>
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_0fc41f633811ac3c71a9bd91633276ea = L.circleMarker(
+                [40.626113600000004, -74.14616533333333],
+                {"bubblingMouseEvents": true, "color": "#444444", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#33cc66", "fillOpacity": 0.8, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 7.126168235994715, "stroke": true, "weight": 1.000000000000012}
+            ).addTo(feature_group_e75caa826c44949bca1725ffecb10d11);
+        
+    
+            circle_marker_0fc41f633811ac3c71a9bd91633276ea.bindTooltip(
+                `<div>
+                     <b style='font-size:13px'>SIE E-MLK N RICHMOND AVENUE - WALKER STREET</b><br>Borough: Staten Island<br>Speed: 45.2 mph<br><br><b>Density</b>            █░░░░░░░░░ 0.09<br><b>Centrality</b>         ██░░░░░░░░ 0.22<br><b>Spectral centrality</b> ░░░░░░░░░░ 0.00<br><br><i>Size=Density · Fill=Centrality · Border=Spectral</i>
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_bda4133580b623321d49e21bcaeaf055 = L.circleMarker(
+                [40.6134631, -74.15203042857142],
+                {"bubblingMouseEvents": true, "color": "#444444", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#33cc66", "fillOpacity": 0.8, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 5.536655742074884, "stroke": true, "weight": 1.0}
+            ).addTo(feature_group_e75caa826c44949bca1725ffecb10d11);
+        
+    
+            circle_marker_bda4133580b623321d49e21bcaeaf055.bindTooltip(
+                `<div>
+                     <b style='font-size:13px'>SIE W - MLK N WOOLEY AVENUE - WLAKER STREET</b><br>Borough: Staten Island<br>Speed: 49.7 mph<br><br><b>Density</b>            ░░░░░░░░░░ 0.02<br><b>Centrality</b>         █░░░░░░░░░ 0.15<br><b>Spectral centrality</b> ░░░░░░░░░░ 0.00<br><br><i>Size=Density · Fill=Centrality · Border=Spectral</i>
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_6ef50cb2ba329e0bc78c76d89119d438 = L.circleMarker(
+                [40.625984611111114, -74.01929044444445],
+                {"bubblingMouseEvents": true, "color": "#787878", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#33cc66", "fillOpacity": 0.8, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 17.696062539307647, "stroke": true, "weight": 2.946656078889701}
+            ).addTo(feature_group_e75caa826c44949bca1725ffecb10d11);
+        
+    
+            circle_marker_6ef50cb2ba329e0bc78c76d89119d438.bindTooltip(
+                `<div>
+                     <b style='font-size:13px'>GOW N 92ND STREET - 7TH AVENUE</b><br>Borough: Brooklyn<br>Speed: 43.7 mph<br><br><b>Density</b>            █████░░░░░ 0.51<br><b>Centrality</b>         ███░░░░░░░ 0.25<br><b>Spectral centrality</b> ███░░░░░░░ 0.28<br><br><i>Size=Density · Fill=Centrality · Border=Spectral</i>
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_1e5a671e82f787d45e4ce6f015cfdce0 = L.circleMarker(
+                [40.681732136363635, -74.000895],
+                {"bubblingMouseEvents": true, "color": "#9d9d9d", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#ff9900", "fillOpacity": 0.8, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 10.506295374482548, "stroke": true, "weight": 4.3564207775364885}
+            ).addTo(feature_group_e75caa826c44949bca1725ffecb10d11);
+        
+    
+            circle_marker_1e5a671e82f787d45e4ce6f015cfdce0.bindTooltip(
+                `<div>
+                     <b style='font-size:13px'>GOW N 9TH STREET - ATLANTIC AVENUE</b><br>Borough: Brooklyn<br>Speed: 22.2 mph<br><br><b>Density</b>            ██░░░░░░░░ 0.22<br><b>Centrality</b>         ██████░░░░ 0.62<br><b>Spectral centrality</b> █████░░░░░ 0.48<br><br><i>Size=Density · Fill=Centrality · Border=Spectral</i>
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_3ac493566210536ce6d693fe50de336f = L.circleMarker(
+                [40.626016855555555, -74.01948166666666],
+                {"bubblingMouseEvents": true, "color": "#787878", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#33cc66", "fillOpacity": 0.8, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 20.135805610508683, "stroke": true, "weight": 2.946656078889696}
+            ).addTo(feature_group_e75caa826c44949bca1725ffecb10d11);
+        
+    
+            circle_marker_3ac493566210536ce6d693fe50de336f.bindTooltip(
+                `<div>
+                     <b style='font-size:13px'>GOW S 7TH AVENUE - 92ND STREET</b><br>Borough: Brooklyn<br>Speed: 46.8 mph<br><br><b>Density</b>            ██████░░░░ 0.61<br><b>Centrality</b>         ██░░░░░░░░ 0.20<br><b>Spectral centrality</b> ███░░░░░░░ 0.28<br><br><i>Size=Density · Fill=Centrality · Border=Spectral</i>
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_6e6e4bddd1ffa708238d0cc39252c572 = L.circleMarker(
+                [40.89277705833333, -73.88686541666667],
+                {"bubblingMouseEvents": true, "color": "#444444", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#33cc66", "fillOpacity": 0.8, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 14.689015250301566, "stroke": true, "weight": 1.0}
+            ).addTo(feature_group_e75caa826c44949bca1725ffecb10d11);
+        
+    
+            circle_marker_6e6e4bddd1ffa708238d0cc39252c572.bindTooltip(
+                `<div>
+                     <b style='font-size:13px'>I-87 NYST S Exit 1 - MDE S Van Cortlandt Park</b><br>Borough: Bronx<br>Speed: 57.3 mph<br><br><b>Density</b>            ████░░░░░░ 0.39<br><b>Centrality</b>         ░░░░░░░░░░ 0.02<br><b>Spectral centrality</b> ░░░░░░░░░░ 0.00<br><br><i>Size=Density · Fill=Centrality · Border=Spectral</i>
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_2b13377015413c795a5c74f35246b43d = L.circleMarker(
+                [40.681360158333334, -74.00200041666666],
+                {"bubblingMouseEvents": true, "color": "#9d9d9d", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#ff9900", "fillOpacity": 0.8, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 11.02607000983923, "stroke": true, "weight": 4.356420777536535}
+            ).addTo(feature_group_e75caa826c44949bca1725ffecb10d11);
+        
+    
+            circle_marker_2b13377015413c795a5c74f35246b43d.bindTooltip(
+                `<div>
+                     <b style='font-size:13px'>BQE S - GOW S ALTANTIC AVENUE - 9TH STREET</b><br>Borough: Brooklyn<br>Speed: 27.3 mph<br><br><b>Density</b>            ██░░░░░░░░ 0.24<br><b>Centrality</b>         █████░░░░░ 0.53<br><b>Spectral centrality</b> █████░░░░░ 0.48<br><br><i>Size=Density · Fill=Centrality · Border=Spectral</i>
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_e25e5ee2f72e060da6fd94d226417515 = L.circleMarker(
+                [40.76608695, -73.83850383333333],
+                {"bubblingMouseEvents": true, "color": "#494949", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#33cc66", "fillOpacity": 0.8, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 15.859735910566279, "stroke": true, "weight": 1.1927387537420313}
+            ).addTo(feature_group_e75caa826c44949bca1725ffecb10d11);
+        
+    
+            circle_marker_e25e5ee2f72e060da6fd94d226417515.bindTooltip(
+                `<div>
+                     <b style='font-size:13px'>Whitestone Expwy S Exit 14 (Linden Pl) - VWE S MP8.65 (Exit 13 Northern Blvd)</b><br>Borough: Queens<br>Speed: 44.5 mph<br><br><b>Density</b>            ████░░░░░░ 0.43<br><b>Centrality</b>         ██░░░░░░░░ 0.24<br><b>Spectral centrality</b> ░░░░░░░░░░ 0.03<br><br><i>Size=Density · Fill=Centrality · Border=Spectral</i>
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_fc532290f01ff9401ba67666c92715c5 = L.circleMarker(
+                [40.756830254545456, -73.83788754545455],
+                {"bubblingMouseEvents": true, "color": "#494949", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#33cc66", "fillOpacity": 0.8, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 18.481585991768547, "stroke": true, "weight": 1.192738753742022}
+            ).addTo(feature_group_e75caa826c44949bca1725ffecb10d11);
+        
+    
+            circle_marker_fc532290f01ff9401ba67666c92715c5.bindTooltip(
+                `<div>
+                     <b style='font-size:13px'>VWE S MP8.65 (Exit 13 Northern Blvd) - MP6.39 (Exit 11 Jewel Ave)</b><br>Borough: Queens<br>Speed: 52.0 mph<br><br><b>Density</b>            █████░░░░░ 0.54<br><b>Centrality</b>         █░░░░░░░░░ 0.11<br><b>Spectral centrality</b> ░░░░░░░░░░ 0.03<br><br><i>Size=Density · Fill=Centrality · Border=Spectral</i>
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_2db703d521db47a0ff48f08a7241ec76 = L.circleMarker(
+                [40.82556748571428, -73.86255871428571],
+                {"bubblingMouseEvents": true, "color": "#6a6a6a", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#33cc66", "fillOpacity": 0.8, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 21.37112881050835, "stroke": true, "weight": 2.438661962710919}
+            ).addTo(feature_group_e75caa826c44949bca1725ffecb10d11);
+        
+    
+            circle_marker_2db703d521db47a0ff48f08a7241ec76.bindTooltip(
+                `<div>
+                     <b style='font-size:13px'>BE N STRATFORD AVENUE - CASTLE HILL AVE</b><br>Borough: Bronx<br>Speed: 55.7 mph<br><br><b>Density</b>            ███████░░░ 0.65<br><b>Centrality</b>         ░░░░░░░░░░ 0.05<br><b>Spectral centrality</b> ██░░░░░░░░ 0.21<br><br><i>Size=Density · Fill=Centrality · Border=Spectral</i>
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_beceafd3d290af5ffb7f20c95c4d8bef = L.circleMarker(
+                [40.83016709230769, -73.83613330769231],
+                {"bubblingMouseEvents": true, "color": "#6a6a6a", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#33cc66", "fillOpacity": 0.8, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 13.802124737366809, "stroke": true, "weight": 2.438661962710916}
+            ).addTo(feature_group_e75caa826c44949bca1725ffecb10d11);
+        
+    
+            circle_marker_beceafd3d290af5ffb7f20c95c4d8bef.bindTooltip(
+                `<div>
+                     <b style='font-size:13px'>BE N Castle Hill Avenue - Griswold Ave</b><br>Borough: Bronx<br>Speed: 48.8 mph<br><br><b>Density</b>            ████░░░░░░ 0.35<br><b>Centrality</b>         ██░░░░░░░░ 0.16<br><b>Spectral centrality</b> ██░░░░░░░░ 0.21<br><br><i>Size=Density · Fill=Centrality · Border=Spectral</i>
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_8cbba5ed2915ea7b43e0b19044b81df9 = L.circleMarker(
+                [40.83291011428572, -73.83766885714286],
+                {"bubblingMouseEvents": true, "color": "#8e8e8e", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#ff3333", "fillOpacity": 0.8, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 5.439142113595773, "stroke": true, "weight": 3.774601369872581}
+            ).addTo(feature_group_e75caa826c44949bca1725ffecb10d11);
+        
+    
+            circle_marker_8cbba5ed2915ea7b43e0b19044b81df9.bindTooltip(
+                `<div>
+                     <b style='font-size:13px'>HRP N LAFAYETTE AVENUE - E TREMONT AVENUE</b><br>Borough: Bronx<br>Speed: 4.4 mph<br><br><b>Density</b>            ░░░░░░░░░░ 0.02<br><b>Centrality</b>         █████████░ 0.93<br><b>Spectral centrality</b> ████░░░░░░ 0.40<br><br><i>Size=Density · Fill=Centrality · Border=Spectral</i>
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_b4e6c1299f9678b305506180f205bb33 = L.circleMarker(
+                [40.84165784166667, -73.87252366666667],
+                {"bubblingMouseEvents": true, "color": "#444444", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#ff9900", "fillOpacity": 0.8, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 6.240457098643903, "stroke": true, "weight": 1.0}
+            ).addTo(feature_group_e75caa826c44949bca1725ffecb10d11);
+        
+    
+            circle_marker_b4e6c1299f9678b305506180f205bb33.bindTooltip(
+                `<div>
+                     <b style='font-size:13px'>BRP N WATSON AVENUE - FORDHAM ROAD</b><br>Borough: Bronx<br>Speed: 22.8 mph<br><br><b>Density</b>            ░░░░░░░░░░ 0.05<br><b>Centrality</b>         ██████░░░░ 0.61<br><b>Spectral centrality</b> ░░░░░░░░░░ 0.00<br><br><i>Size=Density · Fill=Centrality · Border=Spectral</i>
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_1321c65a24a827f51767adff16299e5f = L.circleMarker(
+                [40.831597725, -73.855509],
+                {"bubblingMouseEvents": true, "color": "#fefefe", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#33cc66", "fillOpacity": 0.8, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 27.11009935810316, "stroke": true, "weight": 7.999999999999993}
+            ).addTo(feature_group_e75caa826c44949bca1725ffecb10d11);
+        
+    
+            circle_marker_1321c65a24a827f51767adff16299e5f.bindTooltip(
+                `<div>
+                     <b style='font-size:13px'>CBE E TAYLOR AVENUE - CASTLE HILL AVENUE</b><br>Borough: Bronx<br>Speed: 45.4 mph<br><br><b>Density</b>            █████████░ 0.88<br><b>Centrality</b>         ██░░░░░░░░ 0.22<br><b>Spectral centrality</b> ██████████ 1.00<br><br><i>Size=Density · Fill=Centrality · Border=Spectral</i>
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_b75dcc82e4e10b585a9791afd997e4e0 = L.circleMarker(
+                [40.69641959166667, -73.99756516666666],
+                {"bubblingMouseEvents": true, "color": "#9d9d9d", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#ff9900", "fillOpacity": 0.8, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 6.7516502808750865, "stroke": true, "weight": 4.356420777536534}
+            ).addTo(feature_group_e75caa826c44949bca1725ffecb10d11);
+        
+    
+            circle_marker_b75dcc82e4e10b585a9791afd997e4e0.bindTooltip(
+                `<div>
+                     <b style='font-size:13px'>BQE N ATLANTIC AVENUE - LEONARD STREET</b><br>Borough: Brooklyn<br>Speed: 25.2 mph<br><br><b>Density</b>            █░░░░░░░░░ 0.07<br><b>Centrality</b>         ██████░░░░ 0.57<br><b>Spectral centrality</b> █████░░░░░ 0.48<br><br><i>Size=Density · Fill=Centrality · Border=Spectral</i>
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_c872a851a480bf2690673c98cb476bf8 = L.circleMarker(
+                [40.72354965833333, -73.82912625],
+                {"bubblingMouseEvents": true, "color": "#444444", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#ff3333", "fillOpacity": 0.8, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 5.81225681552823, "stroke": true, "weight": 1.0000000000000058}
+            ).addTo(feature_group_e75caa826c44949bca1725ffecb10d11);
+        
+    
+            circle_marker_c872a851a480bf2690673c98cb476bf8.bindTooltip(
+                `<div>
+                     <b style='font-size:13px'>VWE S MP6.39 (Exit 11 Jewel Ave) - MP4.63 (Exit 6 Jamaica Ave)</b><br>Borough: Queens<br>Speed: 9.1 mph<br><br><b>Density</b>            ░░░░░░░░░░ 0.03<br><b>Centrality</b>         ████████░░ 0.84<br><b>Spectral centrality</b> ░░░░░░░░░░ 0.00<br><br><i>Size=Density · Fill=Centrality · Border=Spectral</i>
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_0694474975b0a45217713a933c3bd143 = L.circleMarker(
+                [40.82574865, -73.86215416666666],
+                {"bubblingMouseEvents": true, "color": "#6a6a6a", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#33cc66", "fillOpacity": 0.8, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 16.80023030682368, "stroke": true, "weight": 2.4386619627109187}
+            ).addTo(feature_group_e75caa826c44949bca1725ffecb10d11);
+        
+    
+            circle_marker_0694474975b0a45217713a933c3bd143.bindTooltip(
+                `<div>
+                     <b style='font-size:13px'>BE S CASTLE HILL AVENUE - STRATFORD AVENUE</b><br>Borough: Bronx<br>Speed: 46.2 mph<br><br><b>Density</b>            █████░░░░░ 0.47<br><b>Centrality</b>         ██░░░░░░░░ 0.21<br><b>Spectral centrality</b> ██░░░░░░░░ 0.21<br><br><i>Size=Density · Fill=Centrality · Border=Spectral</i>
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_8e296ee73bcd1e4c6f413151a296b3a9 = L.circleMarker(
+                [40.82962611666667, -73.84213733333333],
+                {"bubblingMouseEvents": true, "color": "#ffffff", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#33cc66", "fillOpacity": 0.8, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 13.783806824874057, "stroke": true, "weight": 8.0}
+            ).addTo(feature_group_e75caa826c44949bca1725ffecb10d11);
+        
+    
+            circle_marker_8e296ee73bcd1e4c6f413151a296b3a9.bindTooltip(
+                `<div>
+                     <b style='font-size:13px'>BE S Griswold - Castle Hill Avenue</b><br>Borough: Bronx<br>Speed: 48.5 mph<br><br><b>Density</b>            ████░░░░░░ 0.35<br><b>Centrality</b>         ██░░░░░░░░ 0.17<br><b>Spectral centrality</b> ██████████ 1.00<br><br><i>Size=Density · Fill=Centrality · Border=Spectral</i>
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_bac9f955125d3ac50234a65d7fc9017b = L.circleMarker(
+                [40.8417745, -73.87275466666667],
+                {"bubblingMouseEvents": true, "color": "#444444", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#ff9900", "fillOpacity": 0.8, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 5.630760020270799, "stroke": true, "weight": 1.0}
+            ).addTo(feature_group_e75caa826c44949bca1725ffecb10d11);
+        
+    
+            circle_marker_bac9f955125d3ac50234a65d7fc9017b.bindTooltip(
+                `<div>
+                     <b style='font-size:13px'>BRP S FORDHAM ROAD - WATSON AVENUE</b><br>Borough: Bronx<br>Speed: 33.3 mph<br><br><b>Density</b>            ░░░░░░░░░░ 0.03<br><b>Centrality</b>         ████░░░░░░ 0.43<br><b>Spectral centrality</b> ░░░░░░░░░░ 0.00<br><br><i>Size=Density · Fill=Centrality · Border=Spectral</i>
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_cd374bafd971b6208969e901dc7aad48 = L.circleMarker(
+                [40.83318021, -73.8600536],
+                {"bubblingMouseEvents": true, "color": "#fefefe", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#33cc66", "fillOpacity": 0.8, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 20.238093592743056, "stroke": true, "weight": 7.999999999999998}
+            ).addTo(feature_group_e75caa826c44949bca1725ffecb10d11);
+        
+    
+            circle_marker_cd374bafd971b6208969e901dc7aad48.bindTooltip(
+                `<div>
+                     <b style='font-size:13px'>CBE W CASTLE HILL AVENUE - TAYLOR AVENUE</b><br>Borough: Bronx<br>Speed: 42.7 mph<br><br><b>Density</b>            ██████░░░░ 0.61<br><b>Centrality</b>         ███░░░░░░░ 0.27<br><b>Spectral centrality</b> ██████████ 1.00<br><br><i>Size=Density · Fill=Centrality · Border=Spectral</i>
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_ce8585c13f1af7a0c2ad1d44a928d61c = L.circleMarker(
+                [40.69683169230769, -73.99706353846153],
+                {"bubblingMouseEvents": true, "color": "#9d9d9d", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#ff9900", "fillOpacity": 0.8, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 6.86920807593453, "stroke": true, "weight": 4.356420777536531}
+            ).addTo(feature_group_e75caa826c44949bca1725ffecb10d11);
+        
+    
+            circle_marker_ce8585c13f1af7a0c2ad1d44a928d61c.bindTooltip(
+                `<div>
+                     <b style='font-size:13px'>BQE S LEONARD STREET - ATLANTIC AVENUE</b><br>Borough: Brooklyn<br>Speed: 27.1 mph<br><br><b>Density</b>            █░░░░░░░░░ 0.07<br><b>Centrality</b>         █████░░░░░ 0.53<br><b>Spectral centrality</b> █████░░░░░ 0.48<br><br><i>Size=Density · Fill=Centrality · Border=Spectral</i>
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_38c9e8e8d79de942bf484c69273f28ab = L.circleMarker(
+                [40.691003200000004, -73.81042357142857],
+                {"bubblingMouseEvents": true, "color": "#444444", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#ff3333", "fillOpacity": 0.8, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 6.271643590371916, "stroke": true, "weight": 1.0}
+            ).addTo(feature_group_e75caa826c44949bca1725ffecb10d11);
+        
+    
+            circle_marker_38c9e8e8d79de942bf484c69273f28ab.bindTooltip(
+                `<div>
+                     <b style='font-size:13px'>VWE S MP4.63 (Exit 6 Jamaica Ave) - MP2.66 (Exit 2 Roackaway Blvd)</b><br>Borough: Queens<br>Speed: 9.5 mph<br><br><b>Density</b>            █░░░░░░░░░ 0.05<br><b>Centrality</b>         ████████░░ 0.84<br><b>Spectral centrality</b> ░░░░░░░░░░ 0.00<br><br><i>Size=Density · Fill=Centrality · Border=Spectral</i>
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_3c65cb87c2919518169f8ff3b41edfc7 = L.circleMarker(
+                [40.66687109166667, -73.80127808333333],
+                {"bubblingMouseEvents": true, "color": "#444444", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#ff3333", "fillOpacity": 0.8, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 5.80835009607834, "stroke": true, "weight": 1.0}
+            ).addTo(feature_group_e75caa826c44949bca1725ffecb10d11);
+        
+    
+            circle_marker_3c65cb87c2919518169f8ff3b41edfc7.bindTooltip(
+                `<div>
+                     <b style='font-size:13px'>VWE S MP2.66 (Exit 2 Rockaway Blvd) - Belt Pkwy E 182nd St</b><br>Borough: Queens<br>Speed: 9.5 mph<br><br><b>Density</b>            ░░░░░░░░░░ 0.03<br><b>Centrality</b>         ████████░░ 0.84<br><b>Spectral centrality</b> ░░░░░░░░░░ 0.00<br><br><i>Size=Density · Fill=Centrality · Border=Spectral</i>
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_828a4732d51fbe6d19ee249c54df1e62 = L.circleMarker(
+                [40.828691225, -73.84346808333333],
+                {"bubblingMouseEvents": true, "color": "#ffffff", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#33cc66", "fillOpacity": 0.8, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 12.687760774065307, "stroke": true, "weight": 8.0}
+            ).addTo(feature_group_e75caa826c44949bca1725ffecb10d11);
+        
+    
+            circle_marker_828a4732d51fbe6d19ee249c54df1e62.bindTooltip(
+                `<div>
+                     <b style='font-size:13px'>CBE E CASTLE HILL AVE - BE N WATERBURY AVE</b><br>Borough: Bronx<br>Speed: 47.5 mph<br><br><b>Density</b>            ███░░░░░░░ 0.31<br><b>Centrality</b>         ██░░░░░░░░ 0.19<br><b>Spectral centrality</b> ██████████ 1.00<br><br><i>Size=Density · Fill=Centrality · Border=Spectral</i>
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_846d29a26a4fc352a1ffe0038bfb0439 = L.circleMarker(
+                [40.72420709166666, -73.82918641666667],
+                {"bubblingMouseEvents": true, "color": "#444444", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#ff9900", "fillOpacity": 0.8, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 7.7979039632513665, "stroke": true, "weight": 1.0000000000000058}
+            ).addTo(feature_group_e75caa826c44949bca1725ffecb10d11);
+        
+    
+            circle_marker_846d29a26a4fc352a1ffe0038bfb0439.bindTooltip(
+                `<div>
+                     <b style='font-size:13px'>VWE N MP4.63 (Exit 6 - Jamaica Ave) - MP6.39 (Exit 11 Jewel Ave)</b><br>Borough: Queens<br>Speed: 26.0 mph<br><br><b>Density</b>            █░░░░░░░░░ 0.11<br><b>Centrality</b>         ██████░░░░ 0.55<br><b>Spectral centrality</b> ░░░░░░░░░░ 0.00<br><br><i>Size=Density · Fill=Centrality · Border=Spectral</i>
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_365455e4f1ca1e43de26eee533a61eef = L.circleMarker(
+                [40.75961768333334, -73.83877558333334],
+                {"bubblingMouseEvents": true, "color": "#494949", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#33cc66", "fillOpacity": 0.8, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 17.905499396841684, "stroke": true, "weight": 1.1927387537419991}
+            ).addTo(feature_group_e75caa826c44949bca1725ffecb10d11);
+        
+    
+            circle_marker_365455e4f1ca1e43de26eee533a61eef.bindTooltip(
+                `<div>
+                     <b style='font-size:13px'>VWE N MP6.39 (Exit 11 Jewel Ave) - MP8.65 (Exit 13 Northern Blvd)</b><br>Borough: Queens<br>Speed: 50.5 mph<br><br><b>Density</b>            █████░░░░░ 0.52<br><b>Centrality</b>         █░░░░░░░░░ 0.13<br><b>Spectral centrality</b> ░░░░░░░░░░ 0.03<br><br><i>Size=Density · Fill=Centrality · Border=Spectral</i>
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_9dbdcd89edc2e9eccb1b12b2a8e3b826 = L.circleMarker(
+                [40.76755618333333, -73.83738208333334],
+                {"bubblingMouseEvents": true, "color": "#494949", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#33cc66", "fillOpacity": 0.8, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 15.737019850806911, "stroke": true, "weight": 1.1927387537420648}
+            ).addTo(feature_group_e75caa826c44949bca1725ffecb10d11);
+        
+    
+            circle_marker_9dbdcd89edc2e9eccb1b12b2a8e3b826.bindTooltip(
+                `<div>
+                     <b style='font-size:13px'>VWE N MP8.64 (Exit 13 Northern Blvd) - Whitestone Expwy Exit 14 (Linden Pl)</b><br>Borough: Queens<br>Speed: 45.0 mph<br><br><b>Density</b>            ████░░░░░░ 0.43<br><b>Centrality</b>         ██░░░░░░░░ 0.23<br><b>Spectral centrality</b> ░░░░░░░░░░ 0.03<br><br><i>Size=Density · Fill=Centrality · Border=Spectral</i>
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_223cdc76e9c2333d5b302616155f9a0f = L.circleMarker(
+                [40.81967531666667, -73.83612833333333],
+                {"bubblingMouseEvents": true, "color": "#8e8e8e", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#ff3333", "fillOpacity": 0.8, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 5.247589590008008, "stroke": true, "weight": 3.7746013698725824}
+            ).addTo(feature_group_e75caa826c44949bca1725ffecb10d11);
+        
+    
+            circle_marker_223cdc76e9c2333d5b302616155f9a0f.bindTooltip(
+                `<div>
+                     <b style='font-size:13px'>BWB N Toll Plaza - HRP N Lafayatte Ave</b><br>Borough: Bronx<br>Speed: 3.0 mph<br><br><b>Density</b>            ░░░░░░░░░░ 0.01<br><b>Centrality</b>         █████████░ 0.95<br><b>Spectral centrality</b> ████░░░░░░ 0.40<br><br><i>Size=Density · Fill=Centrality · Border=Spectral</i>
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_e1d54b7a30a53219d7e6cc27eac616ec = L.circleMarker(
+                [40.845183999999996, -73.92088581818182],
+                {"bubblingMouseEvents": true, "color": "#7e7e7e", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#ff9900", "fillOpacity": 0.8, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 12.660687184543765, "stroke": true, "weight": 3.1750361526982824}
+            ).addTo(feature_group_e75caa826c44949bca1725ffecb10d11);
+        
+    
+            circle_marker_e1d54b7a30a53219d7e6cc27eac616ec.bindTooltip(
+                `<div>
+                     <b style='font-size:13px'>CBE E AMSTERDAM AVE(U/LVL) - MORRIS AVE</b><br>Borough: Bronx<br>Speed: 33.7 mph<br><br><b>Density</b>            ███░░░░░░░ 0.31<br><b>Centrality</b>         ████░░░░░░ 0.42<br><b>Spectral centrality</b> ███░░░░░░░ 0.31<br><br><i>Size=Density · Fill=Centrality · Border=Spectral</i>
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_9a013a1092f07732ef751f58d3d09e77 = L.circleMarker(
+                [40.8155750625, -73.834869125],
+                {"bubblingMouseEvents": true, "color": "#8e8e8e", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#ff9900", "fillOpacity": 0.8, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 12.802993057101816, "stroke": true, "weight": 3.7746013698725833}
+            ).addTo(feature_group_e75caa826c44949bca1725ffecb10d11);
+        
+    
+            circle_marker_9a013a1092f07732ef751f58d3d09e77.bindTooltip(
+                `<div>
+                     <b style='font-size:13px'>CBE AMSTERDAM AVE (L/LVL) - MORRIS AVE</b><br>Borough: Bronx<br>Speed: 33.3 mph<br><br><b>Density</b>            ███░░░░░░░ 0.31<br><b>Centrality</b>         ████░░░░░░ 0.43<br><b>Spectral centrality</b> ████░░░░░░ 0.40<br><br><i>Size=Density · Fill=Centrality · Border=Spectral</i>
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_925dd6b1881648202bb63c8b97aafee9 = L.circleMarker(
+                [40.79041959166667, -73.82489958333333],
+                {"bubblingMouseEvents": true, "color": "#8e8e8e", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#33cc66", "fillOpacity": 0.8, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 13.548764815205265, "stroke": true, "weight": 3.7746013698725793}
+            ).addTo(feature_group_e75caa826c44949bca1725ffecb10d11);
+        
+    
+            circle_marker_925dd6b1881648202bb63c8b97aafee9.bindTooltip(
+                `<div>
+                     <b style='font-size:13px'>BWB S Queens Anchorage - WSE S Exit 14 (Linden Pl)</b><br>Borough: Queens<br>Speed: 50.0 mph<br><br><b>Density</b>            ███░░░░░░░ 0.34<br><b>Centrality</b>         █░░░░░░░░░ 0.14<br><b>Spectral centrality</b> ████░░░░░░ 0.40<br><br><i>Size=Density · Fill=Centrality · Border=Spectral</i>
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_8ebbe93c845d96d6a6526d636366c523 = L.circleMarker(
+                [40.63708703076923, -74.01922723076923],
+                {"bubblingMouseEvents": true, "color": "#787878", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#33cc66", "fillOpacity": 0.8, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 9.477246221398591, "stroke": true, "weight": 2.9466560788897103}
+            ).addTo(feature_group_e75caa826c44949bca1725ffecb10d11);
+        
+    
+            circle_marker_8ebbe93c845d96d6a6526d636366c523.bindTooltip(
+                `<div>
+                     <b style='font-size:13px'>GOW S 9TH STREET - 7TH AVENUE</b><br>Borough: Brooklyn<br>Speed: 43.3 mph<br><br><b>Density</b>            ██░░░░░░░░ 0.18<br><b>Centrality</b>         ███░░░░░░░ 0.26<br><b>Spectral centrality</b> ███░░░░░░░ 0.28<br><br><i>Size=Density · Fill=Centrality · Border=Spectral</i>
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_4a1eed87d503c43d4984e568a72e8133 = L.circleMarker(
+                [40.78721695, -73.79455041666667],
+                {"bubblingMouseEvents": true, "color": "#444444", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#33cc66", "fillOpacity": 0.8, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 10.503078711879969, "stroke": true, "weight": 1.0000000000000004}
+            ).addTo(feature_group_e75caa826c44949bca1725ffecb10d11);
+        
+    
+            circle_marker_4a1eed87d503c43d4984e568a72e8133.bindTooltip(
+                `<div>
+                     <b style='font-size:13px'>CIP N TNB - Whitestone Expwy S Exit 14 (Linden Pl)</b><br>Borough: Queens<br>Speed: 51.0 mph<br><br><b>Density</b>            ██░░░░░░░░ 0.22<br><b>Centrality</b>         █░░░░░░░░░ 0.13<br><b>Spectral centrality</b> ░░░░░░░░░░ 0.00<br><br><i>Size=Density · Fill=Centrality · Border=Spectral</i>
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_aecb6313f939b911ed678cd37c76d4ea = L.circleMarker(
+                [40.717625638461534, -73.97003507692308],
+                {"bubblingMouseEvents": true, "color": "#444444", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#ff3333", "fillOpacity": 0.8, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 5.881329894457322, "stroke": true, "weight": 1.0}
+            ).addTo(feature_group_e75caa826c44949bca1725ffecb10d11);
+        
+    
+            circle_marker_aecb6313f939b911ed678cd37c76d4ea.bindTooltip(
+                `<div>
+                     <b style='font-size:13px'>FDR N Catherine Slip - 25th St</b><br>Borough: Manhattan<br>Speed: 17.4 mph<br><br><b>Density</b>            ░░░░░░░░░░ 0.04<br><b>Centrality</b>         ███████░░░ 0.70<br><b>Spectral centrality</b> ░░░░░░░░░░ 0.00<br><br><i>Size=Density · Fill=Centrality · Border=Spectral</i>
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_0e4e7a9396dc67114a6a4c7bbc1edc84 = L.circleMarker(
+                [40.742086158333336, -73.972087],
+                {"bubblingMouseEvents": true, "color": "#444444", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#ff3333", "fillOpacity": 0.8, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 6.315691980761542, "stroke": true, "weight": 1.000000000000007}
+            ).addTo(feature_group_e75caa826c44949bca1725ffecb10d11);
+        
+    
+            circle_marker_0e4e7a9396dc67114a6a4c7bbc1edc84.bindTooltip(
+                `<div>
+                     <b style='font-size:13px'>FDR N 25th - 63rd St</b><br>Borough: Manhattan<br>Speed: 17.3 mph<br><br><b>Density</b>            █░░░░░░░░░ 0.05<br><b>Centrality</b>         ███████░░░ 0.70<br><b>Spectral centrality</b> ░░░░░░░░░░ 0.00<br><br><i>Size=Density · Fill=Centrality · Border=Spectral</i>
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_9b2f94b8520b576e0c8ad33006cb2644 = L.circleMarker(
+                [40.75511486923077, -73.96195107692307],
+                {"bubblingMouseEvents": true, "color": "#444444", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#ff9900", "fillOpacity": 0.8, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 8.684470041715564, "stroke": true, "weight": 1.0}
+            ).addTo(feature_group_e75caa826c44949bca1725ffecb10d11);
+        
+    
+            circle_marker_9b2f94b8520b576e0c8ad33006cb2644.bindTooltip(
+                `<div>
+                     <b style='font-size:13px'>FDR S 63rd - 25th St</b><br>Borough: Manhattan<br>Speed: 25.4 mph<br><br><b>Density</b>            █░░░░░░░░░ 0.15<br><b>Centrality</b>         ██████░░░░ 0.56<br><b>Spectral centrality</b> ░░░░░░░░░░ 0.00<br><br><i>Size=Density · Fill=Centrality · Border=Spectral</i>
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_afa67522134bc3364cc4a26ae0900197 = L.circleMarker(
+                [40.732991991666665, -73.97402058333334],
+                {"bubblingMouseEvents": true, "color": "#444444", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#ff9900", "fillOpacity": 0.8, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 7.411427014448963, "stroke": true, "weight": 1.000000000000007}
+            ).addTo(feature_group_e75caa826c44949bca1725ffecb10d11);
+        
+    
+            circle_marker_afa67522134bc3364cc4a26ae0900197.bindTooltip(
+                `<div>
+                     <b style='font-size:13px'>FDR S 25th St - Catherine Slip</b><br>Borough: Manhattan<br>Speed: 24.1 mph<br><br><b>Density</b>            █░░░░░░░░░ 0.10<br><b>Centrality</b>         ██████░░░░ 0.59<br><b>Spectral centrality</b> ░░░░░░░░░░ 0.00<br><br><i>Size=Density · Fill=Centrality · Border=Spectral</i>
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_d61637613a23ba998690ebdacf2e04d3 = L.circleMarker(
+                [40.695191123076924, -73.99091346153847],
+                {"bubblingMouseEvents": true, "color": "#9d9d9d", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#ff9900", "fillOpacity": 0.8, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 7.634465973357127, "stroke": true, "weight": 4.356420777536535}
+            ).addTo(feature_group_e75caa826c44949bca1725ffecb10d11);
+        
+    
+            circle_marker_d61637613a23ba998690ebdacf2e04d3.bindTooltip(
+                `<div>
+                     <b style='font-size:13px'>BQE N Atlantic Ave - BKN Bridge Manhattan Side</b><br>Borough: Manhattan<br>Speed: 21.3 mph<br><br><b>Density</b>            █░░░░░░░░░ 0.11<br><b>Centrality</b>         ██████░░░░ 0.63<br><b>Spectral centrality</b> █████░░░░░ 0.48<br><br><i>Size=Density · Fill=Centrality · Border=Spectral</i>
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_76d8c9545305723738544b2215106d4b = L.circleMarker(
+                [40.7057385, -73.98696825],
+                {"bubblingMouseEvents": true, "color": "#9d9d9d", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#ff3333", "fillOpacity": 0.8, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 5.556342787350819, "stroke": true, "weight": 4.356420777536474}
+            ).addTo(feature_group_e75caa826c44949bca1725ffecb10d11);
+        
+    
+            circle_marker_76d8c9545305723738544b2215106d4b.bindTooltip(
+                `<div>
+                     <b style='font-size:13px'>BQE N Atlantic Ave - MAN Bridge Manhattan Side</b><br>Borough: Manhattan<br>Speed: 5.3 mph<br><br><b>Density</b>            ░░░░░░░░░░ 0.02<br><b>Centrality</b>         █████████░ 0.91<br><b>Spectral centrality</b> █████░░░░░ 0.48<br><br><i>Size=Density · Fill=Centrality · Border=Spectral</i>
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_9a494fec7561741da8e1de8200fd3073 = L.circleMarker(
+                [40.70859291428572, -73.99799042857144],
+                {"bubblingMouseEvents": true, "color": "#444444", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#ff9900", "fillOpacity": 0.8, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 14.354147447197182, "stroke": true, "weight": 1.0000000000000002}
+            ).addTo(feature_group_e75caa826c44949bca1725ffecb10d11);
+        
+    
+            circle_marker_9a494fec7561741da8e1de8200fd3073.bindTooltip(
+                `<div>
+                     <b style='font-size:13px'>FDR S Catherine Slip - BKN Bridge Manhattan Side</b><br>Borough: Manhattan<br>Speed: 24.2 mph<br><br><b>Density</b>            ████░░░░░░ 0.37<br><b>Centrality</b>         ██████░░░░ 0.59<br><b>Spectral centrality</b> ░░░░░░░░░░ 0.00<br><br><i>Size=Density · Fill=Centrality · Border=Spectral</i>
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_fbfd500a119401d1db0ee99c129a6509 = L.circleMarker(
+                [40.70871025, -73.997887],
+                {"bubblingMouseEvents": true, "color": "#444444", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#ff3333", "fillOpacity": 0.8, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 9.41305932121822, "stroke": true, "weight": 1.0000000000000002}
+            ).addTo(feature_group_e75caa826c44949bca1725ffecb10d11);
+        
+    
+            circle_marker_fbfd500a119401d1db0ee99c129a6509.bindTooltip(
+                `<div>
+                     <b style='font-size:13px'>BKN Bridge Manhattan Side - FDR N Catherine Slip</b><br>Borough: Manhattan<br>Speed: 18.7 mph<br><br><b>Density</b>            ██░░░░░░░░ 0.18<br><b>Centrality</b>         ███████░░░ 0.68<br><b>Spectral centrality</b> ░░░░░░░░░░ 0.00<br><br><i>Size=Density · Fill=Centrality · Border=Spectral</i>
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_692a682e2bd084d800d6cd2c2876da28 = L.circleMarker(
+                [40.7436184923077, -73.73174323076923],
+                {"bubblingMouseEvents": true, "color": "#444444", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#33cc66", "fillOpacity": 0.8, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 9.704158602241034, "stroke": true, "weight": 1.0}
+            ).addTo(feature_group_e75caa826c44949bca1725ffecb10d11);
+        
+    
+            circle_marker_692a682e2bd084d800d6cd2c2876da28.bindTooltip(
+                `<div>
+                     <b style='font-size:13px'>CIP S LIE - Hempstead Tpk</b><br>Borough: Queens<br>Speed: 45.6 mph<br><br><b>Density</b>            ██░░░░░░░░ 0.19<br><b>Centrality</b>         ██░░░░░░░░ 0.22<br><b>Spectral centrality</b> ░░░░░░░░░░ 0.00<br><br><i>Size=Density · Fill=Centrality · Border=Spectral</i>
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_ca580f2fa3af7e84e778a3f2ac91ca06 = L.circleMarker(
+                [40.69883196666667, -73.72744775],
+                {"bubblingMouseEvents": true, "color": "#515151", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#ff9900", "fillOpacity": 0.8, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 10.783209450622314, "stroke": true, "weight": 1.513992506852161}
+            ).addTo(feature_group_e75caa826c44949bca1725ffecb10d11);
+        
+    
+            circle_marker_ca580f2fa3af7e84e778a3f2ac91ca06.bindTooltip(
+                `<div>
+                     <b style='font-size:13px'>CIP S Hempstead Tpk - Laurelton Pkwy @ SSP</b><br>Borough: Queens<br>Speed: 38.0 mph<br><br><b>Density</b>            ██░░░░░░░░ 0.23<br><b>Centrality</b>         ███░░░░░░░ 0.35<br><b>Spectral centrality</b> █░░░░░░░░░ 0.07<br><br><i>Size=Density · Fill=Centrality · Border=Spectral</i>
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_2c5812adc3168839085e631f71e13e91 = L.circleMarker(
+                [40.68530420583333, -73.72514335000001],
+                {"bubblingMouseEvents": true, "color": "#515151", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#ff9900", "fillOpacity": 0.8, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 8.70204897065886, "stroke": true, "weight": 1.513992506852184}
+            ).addTo(feature_group_e75caa826c44949bca1725ffecb10d11);
+        
+    
+            circle_marker_2c5812adc3168839085e631f71e13e91.bindTooltip(
+                `<div>
+                     <b style='font-size:13px'>Laurelton Pkwy N @ SSP - CIP N Hempstead Tpk</b><br>Borough: Queens<br>Speed: 31.9 mph<br><br><b>Density</b>            █░░░░░░░░░ 0.15<br><b>Centrality</b>         █████░░░░░ 0.45<br><b>Spectral centrality</b> █░░░░░░░░░ 0.07<br><br><i>Size=Density · Fill=Centrality · Border=Spectral</i>
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_8fec93cd0dcba74e7bf74ba0c4d160ed = L.circleMarker(
+                [40.67572325, -73.73275167000001],
+                {"bubblingMouseEvents": true, "color": "#515151", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#ff9900", "fillOpacity": 0.8, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 9.765006604717918, "stroke": true, "weight": 1.5139925068522029}
+            ).addTo(feature_group_e75caa826c44949bca1725ffecb10d11);
+        
+    
+            circle_marker_8fec93cd0dcba74e7bf74ba0c4d160ed.bindTooltip(
+                `<div>
+                     <b style='font-size:13px'>Laurelton Pkwy S @ SSP - Belt Pkwy W 182nd St</b><br>Borough: Queens<br>Speed: 38.0 mph<br><br><b>Density</b>            ██░░░░░░░░ 0.19<br><b>Centrality</b>         ███░░░░░░░ 0.35<br><b>Spectral centrality</b> █░░░░░░░░░ 0.07<br><br><i>Size=Density · Fill=Centrality · Border=Spectral</i>
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_39dca2ad72f71a44a4c5058bcadc89cf = L.circleMarker(
+                [40.66714785714286, -73.74173214285715],
+                {"bubblingMouseEvents": true, "color": "#e3e3e3", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#ff9900", "fillOpacity": 0.8, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 8.178682288740356, "stroke": true, "weight": 6.964935492758477}
+            ).addTo(feature_group_e75caa826c44949bca1725ffecb10d11);
+        
+    
+            circle_marker_39dca2ad72f71a44a4c5058bcadc89cf.bindTooltip(
+                `<div>
+                     <b style='font-size:13px'>Belt Pkwy E 182nd St - Laurelton Pkwy N @ SSP</b><br>Borough: Queens<br>Speed: 32.1 mph<br><br><b>Density</b>            █░░░░░░░░░ 0.13<br><b>Centrality</b>         ████░░░░░░ 0.45<br><b>Spectral centrality</b> █████████░ 0.85<br><br><i>Size=Density · Fill=Centrality · Border=Spectral</i>
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_892c37501ef9be560de557f12295f789 = L.circleMarker(
+                [40.6671958, -73.77439471428572],
+                {"bubblingMouseEvents": true, "color": "#e3e3e3", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#ff3333", "fillOpacity": 0.8, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 7.114705406375875, "stroke": true, "weight": 6.964935492758472}
+            ).addTo(feature_group_e75caa826c44949bca1725ffecb10d11);
+        
+    
+            circle_marker_892c37501ef9be560de557f12295f789.bindTooltip(
+                `<div>
+                     <b style='font-size:13px'>Belt Pkwy W 182nd St - JFK Expressway</b><br>Borough: Queens<br>Speed: 10.1 mph<br><br><b>Density</b>            █░░░░░░░░░ 0.08<br><b>Centrality</b>         ████████░░ 0.83<br><b>Spectral centrality</b> █████████░ 0.85<br><br><i>Size=Density · Fill=Centrality · Border=Spectral</i>
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_5caff4d1724d2eac875983c6c49297d5 = L.circleMarker(
+                [40.66666791666667, -73.79377641666666],
+                {"bubblingMouseEvents": true, "color": "#e3e3e3", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#ff3333", "fillOpacity": 0.8, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 5.8781226199669465, "stroke": true, "weight": 6.964935492758475}
+            ).addTo(feature_group_e75caa826c44949bca1725ffecb10d11);
+        
+    
+            circle_marker_5caff4d1724d2eac875983c6c49297d5.bindTooltip(
+                `<div>
+                     <b style='font-size:13px'>Belt Pkwy W JFK Expressway - VWE N Jamaica Ave</b><br>Borough: Queens<br>Speed: 10.3 mph<br><br><b>Density</b>            ░░░░░░░░░░ 0.04<br><b>Centrality</b>         ████████░░ 0.82<br><b>Spectral centrality</b> █████████░ 0.85<br><br><i>Size=Density · Fill=Centrality · Border=Spectral</i>
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_c8bedd871ec3d1924470c6a8fd143260 = L.circleMarker(
+                [40.734076901, -73.863977007],
+                {"bubblingMouseEvents": true, "color": "#444444", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#ff9900", "fillOpacity": 0.8, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 13.175810102135147, "stroke": true, "weight": 1.0}
+            ).addTo(feature_group_e75caa826c44949bca1725ffecb10d11);
+        
+    
+            circle_marker_c8bedd871ec3d1924470c6a8fd143260.bindTooltip(
+                `<div>
+                     <b style='font-size:13px'>LIE W 108TH ST - 84TH ST</b><br>Borough: Queens<br>Speed: 37.3 mph<br><br><b>Density</b>            ███░░░░░░░ 0.33<br><b>Centrality</b>         ████░░░░░░ 0.36<br><b>Spectral centrality</b> ░░░░░░░░░░ 0.00<br><br><i>Size=Density · Fill=Centrality · Border=Spectral</i>
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_7e6277e7d7086b75c899cc53efd60e4b = L.circleMarker(
+                [40.85025540833333, -73.94742708333332],
+                {"bubblingMouseEvents": true, "color": "#7e7e7e", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#ff9900", "fillOpacity": 0.8, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 11.840688784736221, "stroke": true, "weight": 3.175036152698279}
+            ).addTo(feature_group_e75caa826c44949bca1725ffecb10d11);
+        
+    
+            circle_marker_7e6277e7d7086b75c899cc53efd60e4b.bindTooltip(
+                `<div>
+                     <b style='font-size:13px'>GWB E LOWER LEVEL PLAZA - CBE E LOWER LEVEL AMSTERDAM AVE</b><br>Borough: Manhattan<br>Speed: 37.1 mph<br><br><b>Density</b>            ███░░░░░░░ 0.27<br><b>Centrality</b>         ████░░░░░░ 0.36<br><b>Spectral centrality</b> ███░░░░░░░ 0.31<br><br><i>Size=Density · Fill=Centrality · Border=Spectral</i>
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_865e04ba889be2af55e28562e7ff04ed = L.circleMarker(
+                [40.85045864166667, -73.94742241666667],
+                {"bubblingMouseEvents": true, "color": "#7e7e7e", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#ff9900", "fillOpacity": 0.8, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 8.128798286547136, "stroke": true, "weight": 3.175036152698281}
+            ).addTo(feature_group_e75caa826c44949bca1725ffecb10d11);
+        
+    
+            circle_marker_865e04ba889be2af55e28562e7ff04ed.bindTooltip(
+                `<div>
+                     <b style='font-size:13px'>CBE W U/LEV AMSTERDAM AVE - I95 S EXP LNS</b><br>Borough: Bronx<br>Speed: 31.3 mph<br><br><b>Density</b>            █░░░░░░░░░ 0.13<br><b>Centrality</b>         █████░░░░░ 0.46<br><b>Spectral centrality</b> ███░░░░░░░ 0.31<br><br><i>Size=Density · Fill=Centrality · Border=Spectral</i>
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_b778d200066b88f767732aa2cc2b3b4b = L.circleMarker(
+                [40.84680253846154, -73.92461261538462],
+                {"bubblingMouseEvents": true, "color": "#4a4a4a", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#ff9900", "fillOpacity": 0.8, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 7.985052073757258, "stroke": true, "weight": 1.2283586945242109}
+            ).addTo(feature_group_e75caa826c44949bca1725ffecb10d11);
+        
+    
+            circle_marker_b778d200066b88f767732aa2cc2b3b4b.bindTooltip(
+                `<div>
+                     <b style='font-size:13px'>MDE S HARLEM RIVER PARK - GWB W AMSTERDAM AVENUE UPPER LEVEL</b><br>Borough: Bronx<br>Speed: 22.5 mph<br><br><b>Density</b>            █░░░░░░░░░ 0.12<br><b>Centrality</b>         ██████░░░░ 0.61<br><b>Spectral centrality</b> ░░░░░░░░░░ 0.03<br><br><i>Size=Density · Fill=Centrality · Border=Spectral</i>
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_d5e7b178d1ec7fd0b0901d51757a7196 = L.circleMarker(
+                [40.85079029230769, -73.94849246153846],
+                {"bubblingMouseEvents": true, "color": "#7e7e7e", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#ff3333", "fillOpacity": 0.8, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 5.0, "stroke": true, "weight": 3.1750361526982838}
+            ).addTo(feature_group_e75caa826c44949bca1725ffecb10d11);
+        
+    
+            circle_marker_d5e7b178d1ec7fd0b0901d51757a7196.bindTooltip(
+                `<div>
+                     <b style='font-size:13px'>CBE W L/LE V AMSTERDAM AVE - I 95 S LOC LNS</b><br>Borough: Bronx<br>Speed: 3.4 mph<br><br><b>Density</b>            ░░░░░░░░░░ 0.00<br><b>Centrality</b>         █████████░ 0.94<br><b>Spectral centrality</b> ███░░░░░░░ 0.31<br><br><i>Size=Density · Fill=Centrality · Border=Spectral</i>
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_ba141dfa488c213c20c50c5bb9bcb635 = L.circleMarker(
+                [40.84652623846154, -73.925145],
+                {"bubblingMouseEvents": true, "color": "#4a4a4a", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#ff9900", "fillOpacity": 0.8, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 8.745350707709488, "stroke": true, "weight": 1.2283586945242106}
+            ).addTo(feature_group_e75caa826c44949bca1725ffecb10d11);
+        
+    
+            circle_marker_ba141dfa488c213c20c50c5bb9bcb635.bindTooltip(
+                `<div>
+                     <b style='font-size:13px'>MDE S HARLEM RIVER PARK - GWB W AMSTERDAM AVENUE LOWER LEVEL</b><br>Borough: Bronx<br>Speed: 25.2 mph<br><br><b>Density</b>            █░░░░░░░░░ 0.15<br><b>Centrality</b>         ██████░░░░ 0.57<br><b>Spectral centrality</b> ░░░░░░░░░░ 0.03<br><br><i>Size=Density · Fill=Centrality · Border=Spectral</i>
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_b3d775efbc58985742a0a0252a234776 = L.circleMarker(
+                [40.84532033, -73.92232340000001],
+                {"bubblingMouseEvents": true, "color": "#7e7e7e", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#ff9900", "fillOpacity": 0.8, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 8.660884349997694, "stroke": true, "weight": 3.1750361526982855}
+            ).addTo(feature_group_e75caa826c44949bca1725ffecb10d11);
+        
+    
+            circle_marker_b3d775efbc58985742a0a0252a234776.bindTooltip(
+                `<div>
+                     <b style='font-size:13px'>CBE W MORRIS AVE - GWB W AMSTERDAM AVE (U/LVL)</b><br>Borough: Bronx<br>Speed: 31.2 mph<br><br><b>Density</b>            █░░░░░░░░░ 0.15<br><b>Centrality</b>         █████░░░░░ 0.47<br><b>Spectral centrality</b> ███░░░░░░░ 0.31<br><br><i>Size=Density · Fill=Centrality · Border=Spectral</i>
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_b0d12a707756213f252dff239201c1fe = L.circleMarker(
+                [40.84544801111112, -73.9227638888889],
+                {"bubblingMouseEvents": true, "color": "#7e7e7e", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#ff9900", "fillOpacity": 0.8, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 9.470651409649065, "stroke": true, "weight": 3.1750361526982807}
+            ).addTo(feature_group_e75caa826c44949bca1725ffecb10d11);
+        
+    
+            circle_marker_b0d12a707756213f252dff239201c1fe.bindTooltip(
+                `<div>
+                     <b style='font-size:13px'>CBE W MORRIS AVE - GWB W AMSTERDAM AVE (L/LVL)</b><br>Borough: Bronx<br>Speed: 30.4 mph<br><br><b>Density</b>            ██░░░░░░░░ 0.18<br><b>Centrality</b>         █████░░░░░ 0.48<br><b>Spectral centrality</b> ███░░░░░░░ 0.31<br><br><i>Size=Density · Fill=Centrality · Border=Spectral</i>
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            feature_group_e75caa826c44949bca1725ffecb10d11.addTo(map_86439a219ffe5901afdf52830b48d190);
+        
+    
+            var feature_group_f652aef7e4c94fb69089630ee8c29086 = L.featureGroup(
+                {
+}
+            );
+        
+    
+            var marker_ec82913137410acdac03c639cd665ec7 = L.marker(
+                [40.66687109166667, -73.80127808333333],
+                {
+}
+            ).addTo(feature_group_f652aef7e4c94fb69089630ee8c29086);
+        
+    
+            var icon_56f7a7edd17fd856159db6c3f05c8033 = L.AwesomeMarkers.icon(
+                {
+  "markerColor": "red",
+  "iconColor": "white",
+  "icon": "exclamation-sign",
+  "prefix": "glyphicon",
+  "extraClasses": "fa-rotate-0",
+}
+            );
+        
+    
+            marker_ec82913137410acdac03c639cd665ec7.bindTooltip(
+                `<div>
+                     ⚠️ TRUCK VIOLATION<br><b>VWE S MP2.66 (Exit 2 Rockaway Blvd) - Belt Pkwy E 182nd St</b><br>Speed: 9.5 mph
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+                marker_ec82913137410acdac03c639cd665ec7.setIcon(icon_56f7a7edd17fd856159db6c3f05c8033);
+            
+    
+            var marker_c4cbba7ac3679ec49648ea42cc52ac51 = L.marker(
+                [40.6671958, -73.77439471428572],
+                {
+}
+            ).addTo(feature_group_f652aef7e4c94fb69089630ee8c29086);
+        
+    
+            var icon_036789610cc1c58058f4336e6806c643 = L.AwesomeMarkers.icon(
+                {
+  "markerColor": "red",
+  "iconColor": "white",
+  "icon": "exclamation-sign",
+  "prefix": "glyphicon",
+  "extraClasses": "fa-rotate-0",
+}
+            );
+        
+    
+            marker_c4cbba7ac3679ec49648ea42cc52ac51.bindTooltip(
+                `<div>
+                     ⚠️ TRUCK VIOLATION<br><b>Belt Pkwy W 182nd St - JFK Expressway</b><br>Speed: 10.1 mph
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+                marker_c4cbba7ac3679ec49648ea42cc52ac51.setIcon(icon_036789610cc1c58058f4336e6806c643);
+            
+    
+            var marker_fe468bf9f0ea5b11ddfe59f879f55d59 = L.marker(
+                [40.66666791666667, -73.79377641666666],
+                {
+}
+            ).addTo(feature_group_f652aef7e4c94fb69089630ee8c29086);
+        
+    
+            var icon_411b2f1b68e9435c559fd139560ec085 = L.AwesomeMarkers.icon(
+                {
+  "markerColor": "red",
+  "iconColor": "white",
+  "icon": "exclamation-sign",
+  "prefix": "glyphicon",
+  "extraClasses": "fa-rotate-0",
+}
+            );
+        
+    
+            marker_fe468bf9f0ea5b11ddfe59f879f55d59.bindTooltip(
+                `<div>
+                     ⚠️ TRUCK VIOLATION<br><b>Belt Pkwy W JFK Expressway - VWE N Jamaica Ave</b><br>Speed: 10.3 mph
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+                marker_fe468bf9f0ea5b11ddfe59f879f55d59.setIcon(icon_411b2f1b68e9435c559fd139560ec085);
+            
+    
+            var feature_group_f2e2189368f63b9d47172c3d15279f5c = L.featureGroup(
+                {
+}
+            );
+        
+    
+            var heat_map_211110d7e19963b310651d8de599b703 = L.heatLayer(
+                [[40.761322500000006, -74.0063925, 0.42377199743992844], [40.784445266666665, -73.7864945, 0.168145926390048], [40.790641667500005, -73.79255833750001, 0.22884376271010565], [40.7338408, -73.86418200400001, 0.329509073702965], [40.806658608333336, -73.93048883333334, 0.479315469943858], [40.801046423076926, -73.93030246153846, 0.6617632492590269], [40.781178730769234, -73.92609815384616, 0.5687976175767674], [40.78171097692307, -73.92712184615385, 0.3623253221663332], [40.78063363333333, -73.92685783333333, 0.35926092267253384], [40.798487953846156, -73.92228492307693, 0.5769851028857942], [40.78171097692307, -73.92712184615385, 0.5052571531148018], [40.78993883333333, -73.79081500333334, 0.3313744696256108], [40.715545863636365, -74.01363400000001, 0.7595748623086012], [40.8101153625, -73.834745375, 0.2838085635408226], [40.8085303375, -73.833625375, 0.389529939087383], [40.69420146, -74.011339023, 0.45088439008562664], [40.69471615384615, -74.01165153923077, 0.47675336452855555], [40.81093108333334, -73.79499167, 0.19588963986064611], [40.81499683333333, -73.79769750416666, 0.2013902672726151], [40.74406290909091, -73.96478182363636, 0.47363465446894226], [40.60903294285714, -74.14761299999999, 0.07685764620912894], [40.61806436, -74.16295640000001, 0.14298790476469525], [40.61529228, -74.1768046, 0.15123175467327532], [40.61579561538462, -74.17209515384616, 0.0868956227323735], [40.59675585714286, -74.19108457142856, 0.1186677828367052], [40.60809027692308, -74.08057553846155, 0.1946583378031962], [40.608020249999996, -74.1365055, 0.2836379705397559], [40.6096940125, -74.148516625, 0.11975863894389538], [40.62607615833333, -74.14639966666667, 0.21632034275188028], [40.61938375, -74.16493516666667, 0.1468568630240943], [40.5955438, -74.19131683333333, 0.0], [40.626113600000004, -74.14616533333333, 0.22448347763366083], [40.6134631, -74.15203042857142, 0.1474404681781587], [40.625984611111114, -74.01929044444445, 0.25070241218972644], [40.681732136363635, -74.000895, 0.618685451299188], [40.626016855555555, -74.01948166666666, 0.19827432732305839], [40.89277705833333, -73.88686541666667, 0.01815354641973288], [40.681360158333334, -74.00200041666666, 0.5321710261994089], [40.76608695, -73.83850383333333, 0.23682885387924735], [40.756830254545456, -73.83788754545455, 0.10885050509192706], [40.82556748571428, -73.86255871428571, 0.04525946233717382], [40.83016709230769, -73.83613330769231, 0.1635606664193644], [40.83291011428572, -73.83766885714286, 0.9250123920296239], [40.84165784166667, -73.87252366666667, 0.6086263916160467], [40.831597725, -73.855509, 0.2209479839063292], [40.69641959166667, -73.99756516666666, 0.5675409344768997], [40.72354965833333, -73.82912625, 0.8436971000370369], [40.82574865, -73.86215416666666, 0.20811074500091897], [40.82962611666667, -73.84213733333333, 0.16938063751923438], [40.8417745, -73.87275466666667, 0.4289411894681502], [40.83318021, -73.8600536, 0.26824864057799036], [40.69683169230769, -73.99706353846153, 0.5348869712661463], [40.691003200000004, -73.81042357142857, 0.8365012315667018], [40.66687109166667, -73.80127808333333, 0.8365012315667018], [40.828691225, -73.84346808333333, 0.1858172825207688], [40.72420709166666, -73.82918641666667, 0.5543364218963645], [40.75961768333334, -73.83877558333334, 0.13373301206897048], [40.76755618333333, -73.83738208333334, 0.22839015123240924], [40.81967531666667, -73.83612833333333, 0.9490557196518505], [40.845183999999996, -73.92088581818182, 0.42280301943944076], [40.8155750625, -73.834869125, 0.42959403325915146], [40.79041959166667, -73.82489958333333, 0.14362850061039134], [40.63708703076923, -74.01922723076923, 0.2572005728197192], [40.78721695, -73.79455041666667, 0.12528482065530722], [40.717625638461534, -73.97003507692308, 0.7015957452598223], [40.742086158333336, -73.972087, 0.7035871410487071], [40.75511486923077, -73.96195107692307, 0.5641725910888986], [40.732991991666665, -73.97402058333334, 0.5870918261320615], [40.695191123076924, -73.99091346153847, 0.6347036541707889], [40.7057385, -73.98696825, 0.909818362660327], [40.70859291428572, -73.99799042857144, 0.5850305974461824], [40.70871025, -73.997887, 0.6789135524884333], [40.7436184923077, -73.73174323076923, 0.21772078489084745], [40.69883196666667, -73.72744775, 0.34789434131479247], [40.68530420583333, -73.72514335000001, 0.4537395077817943], [40.67572325, -73.73275167000001, 0.34789434131479247], [40.66714785714286, -73.74173214285715, 0.44962665518726075], [40.6671958, -73.77439471428572, 0.8272654724477766], [40.66666791666667, -73.79377641666666, 0.8233233217274041], [40.734076901, -73.863977007, 0.359858495748264], [40.85025540833333, -73.94742708333332, 0.3632410347075241], [40.85045864166667, -73.94742241666667, 0.4634384177131131], [40.84680253846154, -73.92461261538462, 0.6148517357816643], [40.85079029230769, -73.94849246153846, 0.9415412240087977], [40.84652623846154, -73.925145, 0.5679470735091336], [40.84532033, -73.92232340000001, 0.4658749943789279], [40.84544801111112, -73.9227638888889, 0.47911486005285975]],
+                {
+  "minOpacity": 0.5,
+  "maxZoom": 13,
+  "radius": 18,
+  "blur": 12,
+}
+            );
+        
+    
+            heat_map_211110d7e19963b310651d8de599b703.addTo(feature_group_f2e2189368f63b9d47172c3d15279f5c);
+        
+    
+            var layer_control_55d8666e487945b0481c89b25b7bacdd_layers = {
+                base_layers : {
+                    "cartodbdarkmatter" : tile_layer_15173f0380a35f02ef4ef0de1a9484e6,
+                },
+                overlays :  {
+                    "\ud83d\udea6 Speed  (Red=Slow \u00b7 Green=Fast)" : feature_group_51d21dc193b3eee9c9e8f688b0238a36,
+                    "\u26ab Segments  (Size=Density \u00b7 Fill=Centrality \u00b7 Border=Spectral)" : feature_group_e75caa826c44949bca1725ffecb10d11,
+                    "\u26a0\ufe0f Truck Route Violations" : feature_group_f652aef7e4c94fb69089630ee8c29086,
+                    "\ud83c\udf21\ufe0f Congestion Heatmap" : feature_group_f2e2189368f63b9d47172c3d15279f5c,
+                },
+            };
+            let layer_control_55d8666e487945b0481c89b25b7bacdd = L.control.layers(
+                layer_control_55d8666e487945b0481c89b25b7bacdd_layers.base_layers,
+                layer_control_55d8666e487945b0481c89b25b7bacdd_layers.overlays,
+                {
+  "position": "topright",
+  "collapsed": false,
+  "autoZIndex": true,
+}
+            ).addTo(map_86439a219ffe5901afdf52830b48d190);
+
+        
+</script>
+</html>
